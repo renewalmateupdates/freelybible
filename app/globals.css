@@ -137,3 +137,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* "/" holds both the landing page and the reader's home; see app/page.tsx. */
+html.visited .landing-only,
+html:not(.visited) .app-only {
+  display: none;
+}

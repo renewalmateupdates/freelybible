@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Logo from '@/components/Logo'
 import { updateSettings, useHydrated, useStore } from '@/lib/store'
@@ -18,8 +18,17 @@ export default function Onboarding() {
   const library = useStore((s) => s.settings.library)
   const pathname = usePathname() || '/'
   const [picked, setPicked] = useState<string[]>([])
+  // On "/", a first-time visitor sees the landing page; ask once they open the shelves.
+  const [entered, setEntered] = useState(false)
+  useEffect(() => {
+    const check = () => setEntered(document.documentElement.classList.contains('visited'))
+    check()
+    window.addEventListener('shelves:entered', check)
+    return () => window.removeEventListener('shelves:entered', check)
+  }, [])
 
   if (!hydrated || library !== null || !ASK_ON.includes(pathname)) return null
+  if (pathname === '/' && !entered) return null
 
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/40 md:items-center" role="dialog" aria-modal="true" aria-labelledby="onb-title">

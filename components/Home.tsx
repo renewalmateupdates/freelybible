@@ -11,6 +11,7 @@ import { setBookmarks, useHydrated, useStore } from '@/lib/store'
 import { useToast } from '@/components/ui'
 import ShareImageSheet from '@/components/ShareImageSheet'
 import InstallSheet from '@/components/InstallSheet'
+import Bookshelf from '@/components/library/Bookshelf'
 
 type Votd = { c: string; book: number; chapter: number; verse: number; text: string }
 
@@ -71,8 +72,14 @@ export default function Home() {
     <div className="mx-auto max-w-3xl px-4 py-8">
       <p className="text-sm font-medium text-ink-3">{hydrated ? greeting(new Date().getHours()) : ' '}</p>
 
+      {/* The shelves: every text, one shelf per tradition */}
+      <section aria-labelledby="shelves" className="mt-3 rounded-3xl border border-line bg-surface p-5 sm:p-6">
+        <h2 id="shelves" className="mb-4 font-serif text-xl font-semibold">Your shelves</h2>
+        <Bookshelf first={hydrated ? cols.map((x) => x.id) : []} />
+      </section>
+
       {/* Verse of the day */}
-      <section aria-labelledby="votd" className="mt-3 rounded-3xl border border-line bg-surface p-6 shadow-sm">
+      <section aria-labelledby="votd" className="mt-4 rounded-3xl border border-line bg-surface p-6 shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <h2 id="votd" className="text-xs font-semibold uppercase tracking-wider text-accent">
             Verse of the day

@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 }
 
 // Applies the saved theme and text size before first paint, so there is no flash.
-const themeScript = `try{var s=(JSON.parse(localStorage.getItem('freely:v1')||'{}').settings)||{};var t=s.theme||'system';if(t==='system'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t;if(s.fontSize){document.documentElement.style.setProperty('--reader-size',s.fontSize+'px')}}catch(e){document.documentElement.dataset.theme='light'}`
+const themeScript = `try{var s=(JSON.parse(localStorage.getItem('freely:v1')||'{}').settings)||{};var t=s.theme||'system';if(t==='system'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t;if(localStorage.getItem('shelves:visited')||localStorage.getItem('freely:v1')){document.documentElement.classList.add('visited')}if(s.fontSize){document.documentElement.style.setProperty('--reader-size',s.fontSize+'px')}}catch(e){document.documentElement.dataset.theme='light'}`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
