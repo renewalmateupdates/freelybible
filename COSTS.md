@@ -1,6 +1,6 @@
-# What Freely Scripture costs to run, and how anything paid would be priced
+# What The Sacred Shelves costs to run, and how anything paid would be priced
 
-Freely's rule: **give away everything that costs nothing to run, and charge only for what
+The Sacred Shelves' rule: **give away everything that costs nothing to run, and charge only for what
 costs money, at what it costs.** This file is the working math behind that rule. The
 short public version lives in `lib/costs.ts` and shows on `/about/#costs`; keep the two
 in step.

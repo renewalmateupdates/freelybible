@@ -29,7 +29,7 @@ export default function Onboarding() {
           What would you like to read?
         </h2>
         <p className="mt-1 text-sm text-ink-2">
-          Freely has holy books from many traditions, all free. Pick what you want to see; you can change it anytime in
+          The Sacred Shelves has holy books from many traditions, all free. Pick what you want to see; you can change it anytime in
           Settings.
         </p>
         <div className="mt-5">

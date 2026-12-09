@@ -6,9 +6,9 @@ import { COLLECTIONS, TRANSLATIONS } from '@/lib/library'
 import { PageTitle } from '@/components/ui'
 
 export const metadata: Metadata = {
-  title: 'Why Freely is free',
+  title: 'Why The Sacred Shelves is free',
   description:
-    'Freely Scripture is free because the Word is free. No ads, no account, no paywall. Here is exactly what costs money and how it is priced.',
+    'The Sacred Shelves is free because these books belong to everyone. No ads, no account, no paywall. Here is exactly what costs money and how it is priced.',
 }
 
 const STATUS_LABEL = { live: 'In the app', planned: 'Planned', 'not built': 'Not built yet' } as const
@@ -16,8 +16,8 @@ const STATUS_LABEL = { live: 'In the app', planned: 'Planned', 'not built': 'Not
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <PageTitle eyebrow="About" title="Free because the Word is free">
-        Freely gives away everything that costs nothing to run, and only charges for something if it costs money, at
+      <PageTitle eyebrow="About" title="Free because these books belong to everyone">
+        The Sacred Shelves gives away everything that costs nothing to run, and only charges for something if it costs money, at
         what it costs. No ads. No account. No selling your data.
       </PageTitle>
 
@@ -112,7 +112,7 @@ export default function AboutPage() {
       </section>
 
       <p className="mt-12 text-center text-sm text-ink-3">
-        <Link href="/" className="text-accent underline">Back to Freely</Link>
+        <Link href="/" className="text-accent underline">Back to The Sacred Shelves</Link>
       </p>
     </div>
   )

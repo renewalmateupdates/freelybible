@@ -4,8 +4,8 @@ export const dynamic = 'force-static'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Freely Scripture',
-    short_name: 'Freely',
+    name: 'The Sacred Shelves',
+    short_name: 'Sacred Shelves',
     description: 'Holy books, free for everyone. No ads, no account, no paywall.',
     start_url: '/',
     display: 'standalone',

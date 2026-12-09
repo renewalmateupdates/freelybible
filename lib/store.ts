@@ -274,7 +274,7 @@ export function importData(json: string): { highlights: number; notes: number; b
   const parsed = JSON.parse(json)
   const incoming: Legacy = parsed?.data ?? parsed
   if (!incoming || typeof incoming !== 'object' || !('settings' in incoming || 'notes' in incoming)) {
-    throw new Error('Not a Freely backup file')
+    throw new Error('Not a Sacred Shelves backup file')
   }
   const inc = normalize(incoming)
   set((s) => {

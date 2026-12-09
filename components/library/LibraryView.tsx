@@ -52,7 +52,7 @@ export default function LibraryView() {
       {others.length > 0 && (
         <section className="mt-10">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-3">Also in Freely</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-3">Also on the shelves</h2>
             <Link href="/settings/#library" className="inline-flex items-center gap-1 text-sm font-medium text-accent">
               <Settings2 className="h-4 w-4" /> Change my library
             </Link>

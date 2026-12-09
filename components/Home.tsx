@@ -199,13 +199,13 @@ export default function Home() {
           <Download className="h-6 w-6 shrink-0 text-accent" />
           <span>
             <span className="block font-semibold">Get the app, free</span>
-            <span className="block text-sm text-ink-2">Install Freely on your phone. Works offline, and your notes stay on your device.</span>
+            <span className="block text-sm text-ink-2">Install The Sacred Shelves on your phone. Works offline, and your notes stay on your device.</span>
           </span>
         </button>
       )}
 
       <p className="mt-10 text-center text-sm text-ink-3">
-        Free because the Word is free. No ads, no account, no paywall.{' '}
+        Free because these books belong to everyone. No ads, no account, no paywall.{' '}
         <Link href="/about/" className="font-medium text-accent underline-offset-2 hover:underline">
           Why
         </Link>

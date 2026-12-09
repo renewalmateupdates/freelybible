@@ -87,11 +87,11 @@ async function draw(canvas: HTMLCanvasElement, style: Style, text: string, refer
   ctx.fillStyle = style.accent
   ctx.fillText(reference, box.x, H - 210)
 
-  // Small Freely mark
+  // Small Sacred Shelves mark
   ctx.globalAlpha = 0.7
   ctx.font = '600 28px "Inter Variable", system-ui, sans-serif'
   ctx.fillStyle = style.ink
-  ctx.fillText('Freely Scripture · free, no ads', box.x, H - 110)
+  ctx.fillText('The Sacred Shelves · free, no ads', box.x, H - 110)
   ctx.globalAlpha = 1
 }
 

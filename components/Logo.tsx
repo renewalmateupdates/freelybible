@@ -1,4 +1,4 @@
-/** Freely mark: an open book with light rising from its pages. */
+/** The Sacred Shelves mark: an open book with light rising from its pages. */
 export default function Logo({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
