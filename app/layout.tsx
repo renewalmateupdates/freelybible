@@ -11,13 +11,13 @@ import { Analytics } from '@vercel/analytics/next'
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
-  title: { default: 'Freely Scripture: holy books, free for everyone', template: '%s · Freely Scripture' },
+  title: { default: 'The Sacred Shelves: every holy book, free for everyone', template: '%s · The Sacred Shelves' },
   description:
     'Read the Bible, Quran, Tanakh, Bhagavad Gita, Dhammapada, Tao Te Ching and more, free: no ads, no account, no paywall. Offline reading, highlights, notes, reading plans and a verse feed.',
-  applicationName: 'Freely Scripture',
+  applicationName: 'The Sacred Shelves',
   manifest: '/manifest.webmanifest',
   icons: { icon: '/icon.svg', apple: '/icon-192.png' },
-  appleWebApp: { capable: true, title: 'Freely', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'Sacred Shelves', statusBarStyle: 'default' },
 }
 
 export const viewport: Viewport = {

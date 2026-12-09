@@ -59,7 +59,7 @@ export default function SettingsView() {
       const r = importData(await f.text())
       toast.show(`Restored ${r.bookmarks} saved, ${r.highlights} highlights, ${r.notes} notes`)
     } catch {
-      toast.show('That file is not a Freely backup')
+      toast.show('That file is not a Sacred Shelves backup')
     }
   }
 
@@ -164,11 +164,11 @@ export default function SettingsView() {
 
       <Section title="App and offline">
         {isNativeApp() ? (
-          <p className="text-sm text-ink-2">Everything is already on your phone. Freely works without a connection.</p>
+          <p className="text-sm text-ink-2">Everything is already on your phone. The Sacred Shelves works without a connection.</p>
         ) : (
           <>
             <p className="text-sm text-ink-2">
-              Install Freely to your home screen to use it like an app. Save your library to read with no connection; once
+              Install The Sacred Shelves to your home screen to use it like an app. Save your library to read with no connection; once
               installed, it saves automatically.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -215,7 +215,7 @@ export default function SettingsView() {
 
       <Section title="About">
         <p className="text-sm text-ink-2">
-          Free because the Word is free.{' '}
+          Free because these books belong to everyone.{' '}
           <Link href="/about/" className="font-medium text-accent underline">
             What is free and what costs money
           </Link>

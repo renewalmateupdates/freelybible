@@ -4,7 +4,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 // the app, so it works fully offline. Add platforms with `npx cap add android` / `ios`.
 const config: CapacitorConfig = {
   appId: 'app.freelyscripture',
-  appName: 'Freely Scripture',
+  appName: 'The Sacred Shelves',
   webDir: 'out',
 }
 

@@ -2,7 +2,7 @@
   "name": "freely-bible",
   "version": "0.1.0",
   "private": true,
-  "description": "Freely Bible: a free Bible app. Free because the Word is free.",
+  "description": "The Sacred Shelves: every holy book, free. Offline, no ads, no account.",
   "scripts": {
     "data": "node scripts/build-data.mjs && node scripts/build-texts.mjs",
     "dev": "next dev",

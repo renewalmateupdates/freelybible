@@ -33,9 +33,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-dvh flex-col">
       <header className="pt-safe sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-3xl items-center gap-2 px-4">
-          <Link href="/" className="flex items-center gap-2 rounded-md py-1 pr-2" aria-label="Freely Scripture home">
+          <Link href="/" className="flex items-center gap-2 rounded-md py-1 pr-2" aria-label="The Sacred Shelves home">
             <Logo className="h-7 w-7 text-accent" />
-            <span className="font-serif text-lg font-semibold tracking-tight">Freely</span>
+            <span className="font-serif text-lg font-semibold tracking-tight">Sacred Shelves</span>
           </Link>
           <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Main">
             {NAV.map(({ href, label }) => (

@@ -5,7 +5,7 @@ import { isNativeApp, isStandalone } from '@/lib/install'
 import { libraryFiles, markOfflineSaved, offlineSaved, saveFiles } from '@/lib/offline'
 import { useHydrated, useStore } from '@/lib/store'
 
-/** Once Freely is installed to the home screen, quietly save the reader's library for offline use. */
+/** Once The Sacred Shelves is installed to the home screen, quietly save the reader's library for offline use. */
 export default function OfflineAuto() {
   const hydrated = useHydrated()
   const library = useStore((s) => s.settings.library)

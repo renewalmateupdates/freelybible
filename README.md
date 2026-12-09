@@ -1,11 +1,14 @@
-# Freely Scripture
+# The Sacred Shelves
 
-**Holy books, free for everyone. Free because the Word is free.** No ads, no account, no paywall.
+**Holy books, free for everyone. Free because these books belong to everyone.** No ads, no account, no paywall.
 
-Freely gives away everything that costs nothing to run, and only charges for something if
+The Sacred Shelves gives away everything that costs nothing to run, and only charges for something if
 it costs money, at what it costs. See [COSTS.md](COSTS.md).
 
-Live at https://freelybible.vercel.app (repo name kept from the first, Bible-only version).
+Live at https://freelybible.vercel.app until the domain is bought (sacredshelves.com is the plan; then set
+`NEXT_PUBLIC_SITE_URL`). Renamed from Freely Scripture on Dec 8, 2026; the repo name and the
+storage keys (`freely:v1`, `freely-v1` cache, backup files) keep the old name on purpose, since
+renaming them would wipe what readers saved.
 
 ## The library
 
@@ -29,7 +32,7 @@ All public domain or free to use with credit; every source is listed in the app'
 - **Reader:** tap a verse to save, note, study, copy or share; select any words to highlight
   just those. Five highlight colors, three themes, adjustable text size, poetry kept as verse,
   Arabic shown beside the Quran's English.
-- **Share images:** verse cards (4:5, four styles, small Freely mark) drawn on the device.
+- **Share images:** verse cards (4:5, four styles, small Sacred Shelves mark) drawn on the device.
 - **Study:** Bible cross-references from OpenBible.info; compare translations side by side.
 - **Feed:** a fresh random mix from your library every visit, a Shuffle button, and it skips
   verses you have already seen.
@@ -81,8 +84,8 @@ npx cap add ios
 npm run cap:sync
 ```
 
-App ID `app.freelyscripture`. "Freely" alone is also a UK TV service (BBC, ITV, Channel 4,
-Channel 5), so keep "Scripture" in the store name.
+App ID `app.freelyscripture` (kept from the old name: an app's ID can't change after it is
+published, and nothing is published yet, so change it before the first store upload if wanted).
 
 ## Next
 
