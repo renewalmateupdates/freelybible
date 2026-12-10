@@ -37,10 +37,11 @@ anyone, and put the source and date next to the number when you do.
 - **Price:** free while it fits the free plan. If it ever outgrows it, split the server bill across the people who sync, about $1 a year each, and say so in the app.
 - **Free alternative already shipped:** Settings > Back up your notes (download a file, restore it on the new phone).
 
-### Audio Bible (not built)
-- **What it needs:** recordings plus storage and streaming. A full Bible at 64 kbps mono is about 2 GB.
-- **Cost:** Cloudflare R2 gives 10 GB of storage free and charges nothing for downloads (egress) (verify). Public domain recordings exist for the KJV, for example LibriVox volunteers (verify each recording's license).
-- **Price:** free, as long as the recordings are public domain and storage stays in the free plan. Professional narrations are licensed and would need their own price.
+### Audio Bible (live since Dec 9, 2026: $0)
+- **What it uses:** LibriVox's King James readings, which LibriVox dedicates to the public domain, streamed straight from archive.org. We host nothing but a 138 KB map of chapter to recording (`public/data/audio-kjv.json`, built by `npm run audio`).
+- **Cost:** nothing. If archive.org ever stops allowing it, the fallback is copying the files (about 2 GB at 64 kbps) to Cloudflare R2's free 10 GB (verify).
+- **Price:** free. Some recordings hold a few chapters; the player says so. Bible collection only for now; other collections need their own public domain recordings.
+- Professional narrations are licensed and would need their own price.
 
 ### AI study buddy, "ask about this passage" (planned: $4.99/month, decided Nov 2026)
 - **What it needs:** a call to an AI model for every question.
