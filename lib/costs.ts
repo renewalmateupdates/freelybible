@@ -41,9 +41,9 @@ export const COST_ITEMS: CostItem[] = [
   },
   {
     name: 'Audio Bible',
-    whyItCosts: 'Audio files need storage and streaming. Public domain recordings exist, and some hosts charge nothing for streaming.',
-    price: 'Free, as long as the recordings are public domain.',
-    status: 'not built',
+    whyItCosts: 'Audio files need storage and streaming. The King James readings by LibriVox volunteers are public domain and stream from the Internet Archive, so it costs nothing.',
+    price: 'Free. Every Bible chapter has a Listen button.',
+    status: 'live',
   },
   {
     name: 'AI study buddy',

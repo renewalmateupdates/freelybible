@@ -10,7 +10,8 @@
     "start": "npx serve out",
     "lint": "tsc --noEmit",
     "test": "node --test scripts/*.test.mjs",
-    "cap:sync": "npm run build && npx cap sync"
+    "cap:sync": "npm run build && npx cap sync",
+    "audio": "node scripts/build-audio.mjs"
   },
   "dependencies": {
     "@capacitor/core": "8.6.0",
