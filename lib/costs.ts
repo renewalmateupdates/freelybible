@@ -48,8 +48,8 @@ export const COST_ITEMS: CostItem[] = [
   {
     name: 'AI study buddy',
     whyItCosts: 'Every question asked of an AI model is billed by the AI company, roughly a tenth of a cent each.',
-    price: 'An optional pack priced at what the questions cost, plus the app store fee. Nothing more.',
-    status: 'not built',
+    price: 'Optional, $4.99 a month with a fair-use cap. That covers the questions, the app store fee and the card fee, which would eat a third of a $1 purchase. Everything else stays free.',
+    status: 'planned',
   },
   {
     name: 'NIV, ESV, NLT and other modern translations',
