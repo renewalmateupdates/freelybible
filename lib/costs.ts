@@ -48,7 +48,7 @@ export const COST_ITEMS: CostItem[] = [
   {
     name: 'AI study buddy',
     whyItCosts: 'Every question asked of an AI model is billed by the AI company, roughly a tenth of a cent each.',
-    price: 'Optional, $4.99 a month with a fair-use cap. That covers the questions, the app store fee and the card fee, which would eat a third of a $1 purchase. Everything else stays free.',
+    price: 'Free, 10 questions a day, while it runs on a free AI plan. If it ever outgrows that, $4.99 a month with a fair-use cap, which covers the questions, the app store fee and the card fee. Everything else stays free.',
     status: 'planned',
   },
   {

@@ -47,6 +47,7 @@ import { BookPickerSheet, TranslationSheet } from './Pickers'
 import NoteSheet from './NoteSheet'
 import StudySheet from './StudySheet'
 import ListenBar from './ListenBar'
+import AskPanel from './AskPanel'
 
 const PARAGRAPH = '¶'
 const clean = (raw: string) => raw.replace(PARAGRAPH, '').trim()
@@ -364,6 +365,13 @@ export default function ChapterReader({
         {heading.subtitle && <p className="mt-1 text-center text-ink-2">{heading.subtitle}</p>}
         <div className="mb-6" />
         {c === 'bible' && <ListenBar bookSlug={col.books[book].slug} bookName={col.books[book].name} chapter={chapter} />}
+        {verses.length > 0 && (
+          <AskPanel
+            reference={heading.title}
+            book={`${col.name} (${t.name})`}
+            passage={verses.map((v, i) => `${i + 1} ${clean(v)}`).join('\n')}
+          />
+        )}
         {loadError && (
           <p className="mb-4 rounded-lg bg-surface-2 p-3 text-sm text-ink-2">
             Could not load the {translationById(translation).short} text. Check your connection and try again.
