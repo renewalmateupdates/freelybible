@@ -48,6 +48,7 @@ anyone, and put the source and date next to the number when you do.
 - **Cost per question (verify):** tokens in × input price + tokens out × output price. A question with a passage attached is roughly 1,500 tokens in and 400 out. On a small, fast model that is around a tenth of a cent.
 - **Price:** **$4.99 a month** with a fair-use cap, chosen over small packs because Stripe's 30-cent fee eats a third of a $1 purchase. Recheck the cap whenever the AI provider changes its prices, and publish what it is built on and what it cannot do.
 - **Guardrails:** a hard daily cap per device, so a bug or an abuser cannot run up a bill.
+- **Built Dec 9, 2026, free first (Joshua's call):** `ask-server/` (one Vercel function holding a Gemini key from a project with no billing account, so its cost is $0 and the worst case is Google's own free limits) and the "Ask about this passage" panel. 10 questions a day per device. The panel says questions go to Google, which may use free-tier questions to improve its models. The $4.99 plan waits for the ownership decision and for real usage. Setup steps: `ask-server/README.md`.
 
 ### Modern copyrighted translations: NIV, ESV, NLT, CSB, NKJV, NASB (not built)
 - **Owners:** Biblica (NIV, licensed through HarperCollins), Crossway (ESV), Tyndale (NLT), Lifeway (CSB), HarperCollins (NKJV), Lockman Foundation (NASB).

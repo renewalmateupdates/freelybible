@@ -1,0 +1,7 @@
+{
+  "name": "sacred-shelves-ask",
+  "private": true,
+  "type": "module",
+  "description": "The study buddy's server: holds the Gemini key, nothing else.",
+  "engines": { "node": ">=20" }
+}
