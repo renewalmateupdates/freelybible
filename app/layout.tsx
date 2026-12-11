@@ -18,15 +18,16 @@ export const metadata: Metadata = {
   manifest: '/manifest.webmanifest',
   icons: { icon: '/icon.svg', apple: '/icon-192.png' },
   appleWebApp: { capable: true, title: 'Sacred Shelves', statusBarStyle: 'default' },
-  // What a shared link shows. The picture is app/opengraph-image.tsx, which
-  // Next adds to every page; a page that sets its own openGraph keeps it.
+  // What a shared link shows. The picture is app/og.png/route.tsx. A page that sets
+  // its own openGraph must name the image again (Next replaces the object).
   openGraph: {
     type: 'website',
     siteName: 'The Sacred Shelves',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'The Sacred Shelves: every holy book, free' }],
     // No title or description here: set in a layout, they would speak for
     // every chapter page. Without them a link preview reads the page's own.
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
 }
 
 export const viewport: Viewport = {
