@@ -1,15 +1,15 @@
 import { ImageResponse } from 'next/og'
 
-// The picture a shared link shows (Facebook, LinkedIn, Discord, iMessage, X).
-// Built once at export time, so it costs nothing to serve.
+// The picture a shared link shows (Facebook, LinkedIn, Discord, iMessage, X),
+// served as /og.png. Built once at export time, so it costs nothing to serve.
+// Not app/opengraph-image.tsx: that exports a file with no extension, and
+// trailingSlash sends /opengraph-image to /opengraph-image/, a 404.
 export const dynamic = 'force-static'
-export const alt = 'The Sacred Shelves: every holy book, free'
-export const size = { width: 1200, height: 630 }
-export const contentType = 'image/png'
+const size = { width: 1200, height: 630 }
 
 const BOOKS = ['Bible', 'Quran', 'Tanakh', 'Bhagavad Gita', 'Dhammapada', 'Tao Te Ching', 'Analects', 'Book of Mormon']
 
-export default function OpengraphImage() {
+export function GET() {
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '72px 88px', background: '#fbf8f3', color: '#1d1b18' }}>
