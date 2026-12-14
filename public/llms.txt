@@ -1,0 +1,29 @@
+# The Sacred Shelves
+
+> A free library of sacred texts. No ads, no account, no paywall, readable offline.
+
+The Sacred Shelves is a free web app for reading the world's sacred texts in one place. Every text is public domain. It costs almost nothing to run, so it is free; it will only ever charge for what costs money, at cost.
+
+## Texts
+
+- The Bible
+- The Catholic Bible
+- The Tanakh
+- The Quran, in Arabic and English
+- The Bhagavad Gita
+- The Dhammapada
+- The Tao Te Ching
+- The Analects
+- The Book of Mormon
+
+## Features
+
+- Offline reading once a text is opened
+- Highlights, notes and saved verses, kept on your own device
+- Reading plans and a verse feed
+- Search across texts
+- No account and no ads
+
+## Who makes it
+
+Built by Joshua Bostic under Gilgamesh Enterprise LLC (https://www.gilgameshenterprise.com). A daily verse is posted on X, Bluesky, Mastodon, Telegram, Discord, TikTok and YouTube.
