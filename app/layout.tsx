@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     'Read the Bible, Quran, Tanakh, Bhagavad Gita, Dhammapada, Tao Te Ching and more, free: no ads, no account, no paywall. Offline reading, highlights, notes, reading plans and a verse feed.',
   applicationName: 'The Sacred Shelves',
   manifest: '/manifest.webmanifest',
+  // './' resolves to each page's own address, so every page names itself.
+  alternates: { canonical: './' },
   icons: { icon: '/icon.svg', apple: '/icon-192.png' },
   appleWebApp: { capable: true, title: 'Sacred Shelves', statusBarStyle: 'default' },
   // What a shared link shows. The picture is app/og.png/route.tsx. A page that sets
@@ -43,11 +45,21 @@ export const viewport: Viewport = {
 // Applies the saved theme and text size before first paint, so there is no flash.
 const themeScript = `try{var s=(JSON.parse(localStorage.getItem('freely:v1')||'{}').settings)||{};var t=s.theme||'system';if(t==='system'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t;if(localStorage.getItem('shelves:visited')||localStorage.getItem('freely:v1')){document.documentElement.classList.add('visited')}if(s.fontSize){document.documentElement.style.setProperty('--reader-size',s.fontSize+'px')}}catch(e){document.documentElement.dataset.theme='light'}`
 
+// What search and AI engines read about the site as a whole.
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: 'The Sacred Shelves', url: SITE_URL || undefined, description: 'A free library of sacred texts: the Bible, Catholic Bible, Tanakh, Quran, Bhagavad Gita, Dhammapada, Tao Te Ching, Analects and Book of Mormon. No ads, no account, readable offline.', inLanguage: 'en', isAccessibleForFree: true },
+    { '@type': 'Organization', name: 'The Sacred Shelves', url: SITE_URL || undefined, logo: SITE_URL ? `${SITE_URL}/icon-512.png` : undefined, parentOrganization: { '@type': 'Organization', name: 'Gilgamesh Enterprise LLC', url: 'https://www.gilgameshenterprise.com' } },
+  ],
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
       </head>
       <body className="min-h-dvh">
         <ThemeSync />
