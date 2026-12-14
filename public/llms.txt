@@ -6,15 +6,15 @@ The Sacred Shelves is a free web app for reading the world's sacred texts in one
 
 ## Texts
 
-- The Bible
-- The Catholic Bible
-- The Tanakh
-- The Quran, in Arabic and English
-- The Bhagavad Gita
-- The Dhammapada
-- The Tao Te Ching
-- The Analects
-- The Book of Mormon
+- [The Bible](https://freelybible.vercel.app/read/bible/): what it is, the translation used, where to start
+- [The Catholic Bible](https://freelybible.vercel.app/read/catholic/): what it is, the translation used, where to start
+- [The Tanakh](https://freelybible.vercel.app/read/tanakh/): what it is, the translation used, where to start
+- [The Quran, in Arabic and English](https://freelybible.vercel.app/read/quran/): what it is, the translation used, where to start
+- [The Bhagavad Gita](https://freelybible.vercel.app/read/gita/): what it is, the translation used, where to start
+- [The Dhammapada](https://freelybible.vercel.app/read/dhammapada/): what it is, the translation used, where to start
+- [The Tao Te Ching](https://freelybible.vercel.app/read/tao-te-ching/): what it is, the translation used, where to start
+- [The Analects](https://freelybible.vercel.app/read/analects/): what it is, the translation used, where to start
+- [The Book of Mormon](https://freelybible.vercel.app/read/book-of-mormon/): what it is, the translation used, where to start
 
 ## Features
 
