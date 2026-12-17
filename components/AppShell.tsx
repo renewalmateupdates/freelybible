@@ -10,6 +10,7 @@ import Logo from './Logo'
 import InstallSheet from './InstallSheet'
 import OfflineAuto from './OfflineAuto'
 import Onboarding from './library/Onboarding'
+import { JoinReadingNow } from '@/lib/presence'
 
 const NAV = [
   { href: '/', label: 'Home', icon: House },
@@ -84,6 +85,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       <Onboarding />
       <OfflineAuto />
+      <JoinReadingNow />
       <InstallSheet open={installOpen} onClose={() => setInstallOpen(false)} />
       <main className={`flex-1 ${immersive ? '' : 'pb-24 md:pb-10'}`}>{children}</main>
 

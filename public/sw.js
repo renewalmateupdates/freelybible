@@ -47,6 +47,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
+  // Video is streamed in ranges (206), which the cache can't store: let the browser fetch it.
+  if (url.pathname.startsWith('/demo/')) return
   if (url.pathname.startsWith('/data/') || url.pathname.startsWith('/_next/static/') || /\.(woff2?|svg|png)$/.test(url.pathname)) {
     event.respondWith(staleWhileRevalidate(request))
   } else {

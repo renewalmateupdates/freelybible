@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Download, EyeOff, HeartHandshake, WifiOff } from 'lucide-react'
 import Bookshelf from '@/components/library/Bookshelf'
+import LiveReaders from '@/components/landing/LiveReaders'
+import SignInCard from '@/components/landing/SignInCard'
 
 // What a first-time visitor (and a search engine) sees at "/". The head script in
 // app/layout.tsx adds `visited` to <html> for anyone who has been here before, and
@@ -28,29 +30,50 @@ const PROMISES = [
 export default function Landing() {
   return (
     <div className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:pt-16">
-      <section className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">The Sacred Shelves</p>
-        <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-          Every holy book, free.
-        </h1>
-        <p className="mt-4 text-lg text-ink-2">
-          The world&apos;s sacred texts on one set of shelves. Read, highlight and take notes, offline, with no ads and no
-          account.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <button
-            onClick={enterShelves}
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-base font-semibold text-accent-ink"
-          >
-            Open the shelves <ArrowRight className="h-4 w-4" />
-          </button>
-          <Link
-            href="/about/"
-            className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 text-base font-semibold text-ink-2 hover:bg-surface-2"
-          >
-            Why it&apos;s free
-          </Link>
+      <section className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+        <div className="text-center lg:text-left">
+          <LiveReaders />
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-accent">The Sacred Shelves</p>
+          <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            Every holy book, free.
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-ink-2 lg:mx-0">
+            The world&apos;s sacred texts on one set of shelves. Read, highlight and take notes, offline, with no ads. Ask Shelby,
+            the owl librarian, what a verse means.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <button
+              onClick={enterShelves}
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-base font-semibold text-accent-ink"
+            >
+              Open the shelves <ArrowRight className="h-4 w-4" />
+            </button>
+            <a
+              href="#sign-in"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 text-base font-semibold text-ink-2 hover:bg-surface-2"
+            >
+              Sign in
+            </a>
+            <Link href="/about/" className="inline-flex h-12 items-center px-2 text-base font-semibold text-ink-2 underline-offset-4 hover:underline">
+              Why it&apos;s free
+            </Link>
+          </div>
         </div>
+        <figure className="mx-auto w-full max-w-[300px]">
+          <div className="overflow-hidden rounded-[2rem] border-[6px] border-ink/80 bg-surface shadow-xl">
+            <video
+              src="/demo/sacred-shelves-demo.mp4"
+              poster="/demo/sacred-shelves-demo.jpg"
+              className="block aspect-[1/2] w-full object-cover"
+              controls
+              muted
+              playsInline
+              preload="none"
+              aria-label="A one-minute tour: the shelves, highlighting Psalm 23, Shelby explaining a verse, the Quran and the feed"
+            />
+          </div>
+          <figcaption className="mt-3 text-center text-sm text-ink-3">A one-minute tour, on a phone</figcaption>
+        </figure>
       </section>
 
       <section aria-label="The shelves" className="mt-14 rounded-3xl border border-line bg-surface p-5 sm:p-8">
@@ -66,6 +89,10 @@ export default function Landing() {
             <p className="mt-1 text-sm text-ink-2">{text}</p>
           </div>
         ))}
+      </section>
+
+      <section className="mt-14">
+        <SignInCard />
       </section>
 
       <section className="mt-14 rounded-3xl bg-accent-soft p-8 text-center">

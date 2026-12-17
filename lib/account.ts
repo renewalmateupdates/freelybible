@@ -19,7 +19,7 @@ const put = (p: Partial<AccountState>) => { acct = { ...acct, ...p }; subs.forEa
 let client: Promise<SupabaseClient> | null = null
 const SIGNED_IN_HINT = 'freely:v1:signedIn'
 
-function getClient(): Promise<SupabaseClient> {
+export function getClient(): Promise<SupabaseClient> {
   if (!client) {
     client = import('@supabase/supabase-js').then(({ createClient }) =>
       createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
