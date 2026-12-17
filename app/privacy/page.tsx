@@ -4,7 +4,7 @@ import { PageTitle } from '@/components/ui'
 
 export const metadata: Metadata = {
   title: 'Privacy',
-  description: 'What The Sacred Shelves keeps, where it goes and how to delete it. Reading needs no account and is never tracked.',
+  description: 'What The Sacred Shelves keeps, where it goes and how to delete it. Reading needs no account and is never tracked; study tools use a free account.',
   alternates: { canonical: '/privacy/' },
 }
 
@@ -16,8 +16,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: 'Reading needs nothing from you',
     body: (
       <>
-        You can read every book, highlight, take notes and follow plans without an account. All of that is stored on your device
-        and stays there unless you sign in or export a backup yourself. There are no ads and no advertising trackers, and nothing
+        You can read every book without an account. Highlights, notes, saved verses, plans and offline downloads need a free
+        account: they are stored on your device and in your account so they follow you, and you can delete that copy anytime. There are no ads and no advertising trackers, and nothing
         is ever sold.
       </>
     ),

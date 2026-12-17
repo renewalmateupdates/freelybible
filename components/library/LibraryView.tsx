@@ -16,7 +16,7 @@ export default function LibraryView() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <PageTitle eyebrow="Library" title="Holy books, free for everyone">
-        Read offline, highlight, take notes. No ads, no account.
+        Free to read, no ads. Make a free account to highlight, take notes and read offline.
       </PageTitle>
 
       {hydrated && lastRead && (

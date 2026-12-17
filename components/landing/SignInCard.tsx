@@ -7,7 +7,7 @@ import GoogleButton from '@/components/GoogleButton'
 import { ACCOUNTS_ON, PLUS } from '@/lib/membership'
 
 // The landing page's sign-in: the same email link and Google sign-in as /account/.
-// An account is optional; it only carries saved verses and notes between devices.
+// Reading needs no account; a free one unlocks study tools and offline downloads (lib/gate.ts).
 export default function SignInCard() {
   const acct = useAccount()
   const [email, setEmail] = useState('')
@@ -19,7 +19,7 @@ export default function SignInCard() {
 
   if (acct.user) {
     return (
-      <div id="sign-in" className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+      <div id="sign-in" className="card p-6 sm:p-8">
         <h2 className="font-serif text-2xl font-semibold">Welcome back</h2>
         <p className="mt-2 text-ink-2">Signed in as {acct.user.email}. Your saved verses and notes sync to every device.</p>
         <Link href="/account/" className="mt-5 inline-flex h-11 items-center rounded-full border border-line px-5 font-semibold hover:bg-surface-2">
@@ -36,10 +36,10 @@ export default function SignInCard() {
   }
 
   return (
-    <div id="sign-in" className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
-      <h2 className="font-serif text-2xl font-semibold">Sign in or create an account</h2>
+    <div id="sign-in" className="card p-6 sm:p-8">
+      <h2 className="font-serif text-2xl font-semibold">Create your free account</h2>
       <p className="mt-2 text-ink-2">
-        Optional and free. It keeps your highlights, notes and plans on every device. {PLUS.name} ({PLUS.month.label}) adds more
+        Free forever. It unlocks highlights, notes, saved verses, reading plans, offline downloads and Ask Shelby, on every device. {PLUS.name} ({PLUS.month.label}) adds more
         questions for Shelby each day.
       </p>
       {sent ? (

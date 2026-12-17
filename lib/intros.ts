@@ -175,7 +175,7 @@ export const INTROS: Record<string, Intro> = {
       { book: 'Moroni', chapter: 10, why: 'The closing chapter.' },
     ],
     faq: [
-      { q: 'Is the Book of Mormon free to read?', a: 'Yes. The text is in the public domain, and this site has no ads and needs no account.' },
+      { q: 'Is the Book of Mormon free to read?', a: 'Yes. The text is in the public domain, and this site is free to read with no ads.' },
       { q: 'How many books does it have?', a: 'Fifteen, from 1 Nephi to Moroni.' },
       { q: 'Can I read it without internet?', a: 'Yes. Once you open a book, it is saved on your device and works offline.' },
     ],

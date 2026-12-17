@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
   title: { default: 'The Sacred Shelves: every holy book, free for everyone', template: '%s · The Sacred Shelves' },
   description:
-    'Read the Bible, Quran, Tanakh, Bhagavad Gita, Dhammapada, Tao Te Ching and more, free: no ads, no account, no paywall. Offline reading, highlights, notes, reading plans and a verse feed.',
+    'Read the Bible, Quran, Tanakh, Bhagavad Gita, Dhammapada, Tao Te Ching and more, free: no ads, no paywall. A free account adds offline reading, highlights, notes and reading plans.',
   applicationName: 'The Sacred Shelves',
   manifest: '/manifest.webmanifest',
   // './' resolves to each page's own address, so every page names itself.
@@ -37,8 +37,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbf8f3' },
-    { media: '(prefers-color-scheme: dark)', color: '#121110' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f2ea' },
+    { media: '(prefers-color-scheme: dark)', color: '#0e0d14' },
   ],
 }
 
@@ -49,7 +49,7 @@ const themeScript = `try{var s=(JSON.parse(localStorage.getItem('freely:v1')||'{
 const siteSchema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', name: 'The Sacred Shelves', url: SITE_URL || undefined, description: 'A free library of sacred texts: the Bible, Catholic Bible, Tanakh, Quran, Bhagavad Gita, Dhammapada, Tao Te Ching, Analects and Book of Mormon. No ads, no account, readable offline.', inLanguage: 'en', isAccessibleForFree: true },
+    { '@type': 'WebSite', name: 'The Sacred Shelves', url: SITE_URL || undefined, description: 'A free library of sacred texts: the Bible, Catholic Bible, Tanakh, Quran, Bhagavad Gita, Dhammapada, Tao Te Ching, Analects and Book of Mormon. Free to read with no ads; a free account adds study tools and offline reading.', inLanguage: 'en', isAccessibleForFree: true },
     { '@type': 'Organization', name: 'The Sacred Shelves', url: SITE_URL || undefined, logo: SITE_URL ? `${SITE_URL}/icon-512.png` : undefined, parentOrganization: { '@type': 'Organization', name: 'Gilgamesh Enterprise LLC', url: 'https://www.gilgameshenterprise.com' } },
   ],
 }

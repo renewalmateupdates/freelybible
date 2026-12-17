@@ -4,16 +4,20 @@
    first paint by the inline script in app/layout.tsx. */
 :root,
 [data-theme='light'] {
-  --bg: #fbf8f3;
-  --surface: #ffffff;
-  --surface-2: #f2ede4;
-  --ink: #1d1b18;
-  --ink-2: #4a453e;
-  --ink-3: #6f685e;
-  --line: #e6dfd3;
-  --accent: #85532a;
+  --bg: #f6f2ea;
+  --surface: #fffdf9;
+  --surface-2: #efe9dd;
+  --ink: #18161f;
+  --ink-2: #45404d;
+  --ink-3: #6b6573;
+  --line: #e4dccd;
+  --accent: #86601c;
   --accent-ink: #ffffff;
-  --accent-soft: #f2e6d8;
+  --accent-soft: #f3e7cc;
+  --night: #1b1830;
+  --night-2: #3a1f2b;
+  --gold: #d9b25f;
+  --on-night: #f6efe1;
   color-scheme: light;
 }
 
@@ -28,20 +32,28 @@
   --accent: #85532a;
   --accent-ink: #ffffff;
   --accent-soft: #ead9bb;
+  --night: #2a2016;
+  --night-2: #4a2a1c;
+  --gold: #e0bb6a;
+  --on-night: #f9f2e1;
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #121110;
-  --surface: #1b1a18;
-  --surface-2: #25231f;
-  --ink: #ece7df;
-  --ink-2: #c4bdb2;
-  --ink-3: #9a9388;
-  --line: #2f2c28;
-  --accent: #dcab72;
-  --accent-ink: #1a1208;
-  --accent-soft: #3a2c1e;
+  --bg: #0e0d14;
+  --surface: #17151f;
+  --surface-2: #211e2b;
+  --ink: #efe9df;
+  --ink-2: #c7c0b6;
+  --ink-3: #9a93a0;
+  --line: #2c2836;
+  --accent: #e2bf75;
+  --accent-ink: #1a1306;
+  --accent-soft: #34291a;
+  --night: #1c1930;
+  --night-2: #3b1d2a;
+  --gold: #e2bf75;
+  --on-night: #f6efe1;
   color-scheme: dark;
 }
 
@@ -56,6 +68,10 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-gold: var(--gold);
+  --color-on-night: var(--on-night);
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Literata Variable', Georgia, 'Times New Roman', serif;
 }
@@ -142,4 +158,20 @@ body {
 html.visited .landing-only,
 html:not(.visited) .app-only {
   display: none;
+}
+
+/* The deep "night" panel used for the hero and calls to action: indigo into oxblood, gold edge. */
+.night-panel {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgb(217 178 95 / 0.18), transparent 55%),
+    linear-gradient(135deg, var(--night) 0%, var(--night-2) 100%);
+  color: var(--on-night);
+  box-shadow: inset 0 0 0 1px rgb(217 178 95 / 0.28), 0 18px 40px -24px rgb(20 12 30 / 0.6);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgb(24 22 31 / 0.04), 0 8px 24px -18px rgb(24 22 31 / 0.25);
 }

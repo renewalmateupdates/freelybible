@@ -1,6 +1,6 @@
 # The Sacred Shelves
 
-**Holy books, free for everyone. Free because these books belong to everyone.** No ads, no account, no paywall.
+**Holy books, free for everyone. Free because these books belong to everyone.** Free to read, no ads, no paywall; a free account unlocks study tools and offline downloads.
 
 The Sacred Shelves gives away everything that costs nothing to run, and only charges for something if
 it costs money, at what it costs. See [COSTS.md](COSTS.md).

@@ -38,7 +38,7 @@ export default function CollectionIntro({ c }: { c: string }) {
         <p key={i} className="mt-3 leading-relaxed">{p}</p>
       ))}
       <p className="mt-3 leading-relaxed">
-        This edition has {size}. Translations here: {translationsOf(c).map((t) => `${t.name} (${t.year})`).join(', ')}. Free, with no ads and no account.
+        This edition has {size}. Translations here: {translationsOf(c).map((t) => `${t.name} (${t.year})`).join(', ')}. Free to read, with no ads.
       </p>
       <h3 className="mt-8 text-lg font-semibold text-ink">Where to start</h3>
       <ul className="mt-3 grid gap-2">

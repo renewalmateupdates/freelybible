@@ -4,13 +4,16 @@ import { useEffect } from 'react'
 import { isNativeApp, isStandalone } from '@/lib/install'
 import { libraryFiles, markOfflineSaved, offlineSaved, saveFiles } from '@/lib/offline'
 import { useHydrated, useStore } from '@/lib/store'
+import { useAccount } from '@/lib/account'
+import { canStudy } from '@/lib/gate'
 
-/** Once The Sacred Shelves is installed to the home screen, quietly save the reader's library for offline use. */
+/** Once The Sacred Shelves is installed and the reader is signed in, quietly save their library for offline use. */
 export default function OfflineAuto() {
   const hydrated = useHydrated()
   const library = useStore((s) => s.settings.library)
+  const user = useAccount().user
   useEffect(() => {
-    if (!hydrated || library === null || isNativeApp() || !isStandalone() || offlineSaved()) return
+    if (!hydrated || library === null || isNativeApp() || !isStandalone() || offlineSaved() || !canStudy()) return
     if (!('serviceWorker' in navigator)) return
     let cancelled = false
     navigator.serviceWorker.ready.then(async () => {
@@ -21,6 +24,6 @@ export default function OfflineAuto() {
     return () => {
       cancelled = true
     }
-  }, [hydrated, library])
+  }, [hydrated, library, user])
   return null
 }
