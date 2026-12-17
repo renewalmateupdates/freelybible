@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, Download, EyeOff, HeartHandshake, WifiOff } from 
 import Bookshelf from '@/components/library/Bookshelf'
 import LiveReaders from '@/components/landing/LiveReaders'
 import SignInCard from '@/components/landing/SignInCard'
+import { GIVE_LINE, GIVE_URL, MERCH_URL } from '@/lib/merch'
 
 // What a first-time visitor (and a search engine) sees at "/". The head script in
 // app/layout.tsx adds `visited` to <html> for anyone who has been here before, and
@@ -89,6 +90,18 @@ export default function Landing() {
             <p className="mt-1 text-sm text-ink-2">{text}</p>
           </div>
         ))}
+      </section>
+
+      <section className="mt-14 rounded-3xl border border-line bg-surface p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-wide text-accent">Merch that gives back</p>
+        <h2 className="mt-2 font-serif text-2xl font-semibold">Wear the shelves</h2>
+        <p className="mt-2 max-w-xl text-ink-2">
+          Tees, hoodies, mugs and stickers that keep the app free for everyone. {GIVE_LINE}{' '}
+          <a href={GIVE_URL} target="_blank" rel="noopener" className="text-accent underline">About SM-Give</a>
+        </p>
+        <a href={MERCH_URL} target="_blank" rel="noopener" className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-ink">
+          Shop the merch <ArrowRight className="h-4 w-4" />
+        </a>
       </section>
 
       <section className="mt-14">
