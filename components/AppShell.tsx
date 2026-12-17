@@ -11,6 +11,7 @@ import InstallSheet from './InstallSheet'
 import OfflineAuto from './OfflineAuto'
 import Onboarding from './library/Onboarding'
 import { JoinReadingNow } from '@/lib/presence'
+import MerchBanner from './MerchBanner'
 
 const NAV = [
   { href: '/', label: 'Home', icon: House },
@@ -84,6 +85,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <Onboarding />
+      {!immersive && <MerchBanner />}
       <OfflineAuto />
       <JoinReadingNow />
       <InstallSheet open={installOpen} onClose={() => setInstallOpen(false)} />

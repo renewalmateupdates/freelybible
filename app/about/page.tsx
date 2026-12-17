@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { GIVE_LINE, GIVE_URL, MERCH_URL } from '@/lib/merch'
 import { Check } from 'lucide-react'
 import { COST_ITEMS, FREE_FEATURES } from '@/lib/costs'
 import { COLLECTIONS, TRANSLATIONS } from '@/lib/library'
@@ -52,6 +53,15 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="font-serif text-xl font-semibold">Merch and SM-Give</h2>
+        <p className="mt-2 text-ink-2">
+          The <a className="text-accent underline" href={MERCH_URL} target="_blank" rel="noopener">Sacred Shelves merch</a> helps
+          pay for what costs money here. {GIVE_LINE}{' '}
+          <a className="text-accent underline" href={GIVE_URL} target="_blank" rel="noopener">About SM-Give</a>
+        </p>
       </section>
 
       <section className="mt-12">
