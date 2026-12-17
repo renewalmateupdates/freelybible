@@ -14,6 +14,7 @@ import {
   ImageIcon,
   Library,
   NotebookPen,
+  Sparkles,
   StickyNote,
   X,
 } from 'lucide-react'
@@ -48,6 +49,8 @@ import NoteSheet from './NoteSheet'
 import StudySheet from './StudySheet'
 import ListenBar from './ListenBar'
 import AskPanel from './AskPanel'
+import ExplainSheet from './ExplainSheet'
+import { ASK_URL } from '@/lib/ask'
 
 const PARAGRAPH = '¶'
 const clean = (raw: string) => raw.replace(PARAGRAPH, '').trim()
@@ -94,6 +97,7 @@ export default function ChapterReader({
   const [picker, setPicker] = useState<'book' | 'translation' | null>(null)
   const [noteFor, setNoteFor] = useState<number | null>(null)
   const [studyFor, setStudyFor] = useState<number | null>(null)
+  const [explainFor, setExplainFor] = useState<number | null>(null)
   const [shareText, setShareText] = useState<{ text: string; label: string } | null>(null)
   const article = useRef<HTMLDivElement>(null)
   const toast = useToast()
@@ -491,7 +495,12 @@ export default function ChapterReader({
                 </button>
               )}
             </div>
-            <div className="grid grid-cols-5 gap-1 text-[11px] font-medium text-ink-2">
+            <div className={`grid ${ASK_URL ? 'grid-cols-6' : 'grid-cols-5'} gap-1 text-[11px] font-medium text-ink-2`}>
+              {ASK_URL && (
+                <ActionButton label="Explain" onClick={() => setExplainFor(selected[0])}>
+                  <Sparkles className="h-5 w-5 text-accent" />
+                </ActionButton>
+              )}
               <ActionButton
                 label={allBookmarked ? 'Saved' : 'Save'}
                 onClick={() => {
@@ -561,6 +570,16 @@ export default function ChapterReader({
             setNoteFor(null)
             setSelected([])
           }}
+        />
+      )}
+      {explainFor !== null && text && (
+        <ExplainSheet
+          label={labelFor([explainFor])}
+          verse={clean(text.verses[explainFor - 1] ?? '')}
+          passage={text.verses.map((v, i) => `${i + 1} ${clean(v)}`).join('\n')}
+          reference={heading.title}
+          book={`${col.name} (${t.name})`}
+          onClose={() => setExplainFor(null)}
         />
       )}
       {studyFor !== null && (

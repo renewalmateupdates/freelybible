@@ -187,6 +187,22 @@ export default function SettingsView() {
         )}
       </Section>
 
+      <Section title="Account and Sacred Shelves Plus" id="account">
+        <p className="text-sm text-ink-2">
+          Optional. Sign in to keep your highlights and notes on every device. Plus adds Ask Shelby, the AI study companion.
+        </p>
+        <Link href="/account/" className="mt-3 inline-flex h-11 items-center rounded-xl border border-line px-4 font-semibold text-ink-2 hover:bg-surface-2">
+          Open your account
+        </Link>
+      </Section>
+
+      <Section title="Download the texts" id="download">
+        <p className="text-sm text-ink-2">Every book here is public domain. Download any translation as a plain text file to keep.</p>
+        <Link href="/download/" className="mt-3 inline-flex h-11 items-center gap-2 rounded-xl border border-line px-4 font-semibold text-ink-2 hover:bg-surface-2">
+          <Download className="h-4 w-4" /> Download a book
+        </Link>
+      </Section>
+
       <Section title="Back up your notes" id="backup">
         <p className="text-sm text-ink-2">
           Your highlights, notes, saved verses and plan progress live on this device. Download a backup before you change
