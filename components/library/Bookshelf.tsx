@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import { COLLECTIONS, TRADITIONS, collectionHref, type Collection } from '@/lib/library'
 
-// The library as books on shelves: one shelf per tradition, one spine per text.
-// Colors and heights are fixed per text, so a reader's shelves always look the same.
+// The library as book covers, face out. Colors are fixed per text, so a reader's
+// shelves always look the same.
 const SPINE: Record<string, { bg: string; band: string; h: number; w: number }> = {
   bible: { bg: '#5b2a1f', band: '#d8b26e', h: 212, w: 64 },
   catholic: { bg: '#2f3d5c', band: '#d8b26e', h: 222, w: 70 },
@@ -18,45 +18,29 @@ const SPINE: Record<string, { bg: string; band: string; h: number; w: number }> 
 }
 const FALLBACK = { bg: '#4a3b2a', band: '#d8b26e', h: 196, w: 54 }
 
-function Spine({ col }: { col: Collection }) {
+// A book shown face out: the title is printed flat on the cover, so nobody has to tilt
+// their head to read it. Each text keeps its own cover color.
+function Cover({ col, tradition }: { col: Collection; tradition: string }) {
   const s = SPINE[col.id] ?? FALLBACK
   const books = col.single ? '' : `${col.books.length} books`
   return (
     <Link
       href={collectionHref(col.id)}
-      aria-label={`${col.name}${books ? `, ${books}` : ''}`}
+      aria-label={`${col.name}, ${tradition}${books ? `, ${books}` : ''}`}
       title={col.description}
-      className="group relative flex shrink-0 flex-col items-center justify-between rounded-t-[4px] rounded-b-[2px] py-3 shadow-[inset_-6px_0_8px_rgba(0,0,0,0.25),inset_4px_0_6px_rgba(255,255,255,0.08)] transition-transform duration-150 hover:-translate-y-2 focus-visible:-translate-y-2"
-      style={{ background: s.bg, height: `min(${s.h}px, ${Math.round(s.h * 0.8)}px + 4vw)`, width: s.w, color: s.band }}
+      className="group relative flex aspect-[3/4] flex-col overflow-hidden rounded-r-lg rounded-l-sm p-3 shadow-[0_10px_20px_-8px_rgba(0,0,0,0.6)] transition-transform duration-150 hover:-translate-y-1.5 focus-visible:-translate-y-1.5 sm:p-4"
+      style={{ background: `linear-gradient(135deg, ${s.bg}, color-mix(in srgb, ${s.bg} 70%, black))`, color: s.band }}
     >
-      <span className="h-1 w-3/4 rounded-full opacity-90" style={{ background: s.band }} />
-      <span
-        className="font-serif text-[15px] font-semibold leading-tight tracking-wide"
-        style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
-      >
-        {col.name}
-      </span>
-      <span className="flex w-3/4 flex-col gap-1">
-        <span className="h-0.5 w-full rounded-full opacity-80" style={{ background: s.band }} />
-        <span className="h-0.5 w-full rounded-full opacity-80" style={{ background: s.band }} />
+      {/* the spine edge */}
+      <span aria-hidden className="absolute inset-y-0 left-0 w-2 bg-black/30 shadow-[inset_-1px_0_0_rgba(255,255,255,0.12)]" />
+      <span aria-hidden className="pointer-events-none absolute inset-2 left-4 rounded-sm border opacity-40" style={{ borderColor: s.band }} />
+      <span className="relative pl-2 text-[10px] font-semibold uppercase tracking-[0.16em] opacity-80 sm:text-[11px]">{tradition}</span>
+      <span className={`relative mt-auto pl-2 font-serif font-semibold leading-tight [overflow-wrap:anywhere] ${col.name.length > 9 && !col.name.includes(' ') ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'}`}>{col.name}</span>
+      <span className="relative mt-2 flex items-center gap-2 pl-2 text-[11px] opacity-80 sm:text-xs">
+        <span className="h-px w-5" style={{ background: s.band }} />
+        {books || 'Read'}
       </span>
     </Link>
-  )
-}
-
-// One tradition's books standing together, with its own stretch of plank. Groups sit
-// side by side and wrap, so the planks join into the shelves of one bookcase.
-function Group({ name, cols }: { name: string; cols: Collection[] }) {
-  return (
-    <section aria-label={`${name} shelf`} className="flex grow flex-col">
-      <div className="flex flex-1 items-end gap-1 px-3 pt-8 sm:px-4">
-        {cols.map((c) => (
-          <Spine key={c.id} col={c} />
-        ))}
-      </div>
-      <div className="h-3.5 bg-gradient-to-b from-[#9a6b3f] to-[#6e4824] shadow-[0_6px_10px_-4px_rgba(0,0,0,0.45)]" />
-      <h3 className="mt-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#d9c3a0] sm:px-4">{name}</h3>
-    </section>
   )
 }
 
@@ -71,11 +55,16 @@ export default function Bookshelf({ first = [] }: { first?: string[] }) {
   })).filter((s) => s.cols.length > 0)
   shelves.sort((a, b) => Number(b.mine) - Number(a.mine))
 
+  const covers = shelves.flatMap((sh) => sh.cols.map((c) => ({ c, tradition: sh.name })))
+  // A text listed under two traditions (the Bible) is shown once.
+  const seen = new Set<string>()
+  const unique = covers.filter(({ c }) => (seen.has(c.id) ? false : (seen.add(c.id), true)))
+
   return (
-    <div className="rounded-2xl border-x-[10px] border-t-[10px] border-[#5a3a1c] bg-[#2a1d12] px-1 pb-4 shadow-inner">
-      <div className="flex flex-wrap gap-y-2">
-        {shelves.map((s) => (
-          <Group key={s.id} name={s.name} cols={s.cols} />
+    <div className="rounded-2xl bg-[#2a1d12] p-3 shadow-inner sm:p-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+        {unique.map(({ c, tradition }) => (
+          <Cover key={c.id} col={c} tradition={tradition} />
         ))}
       </div>
     </div>

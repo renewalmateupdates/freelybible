@@ -13,7 +13,7 @@ export default function LiveReaders({ className = '' }: { className?: string }) 
         <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
       </span>
       <span>
-        <strong className="font-semibold text-ink">{n.toLocaleString('en-US')}</strong> {n === 1 ? 'person' : 'people'} studying right now
+        <strong className="font-semibold text-gold">{n.toLocaleString('en-US')}</strong> {n === 1 ? 'person' : 'people'} studying right now
       </span>
     </span>
   )
