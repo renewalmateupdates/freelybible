@@ -12,7 +12,7 @@
 export const GOOGLE_CLIENT_ID =
   process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '10324751885-p31592dbdf0bsvm79cm3njr01ipra2ki.apps.googleusercontent.com'
 
-export const GIS_ORIGINS = ['https://freelybible.vercel.app', 'http://localhost:3000']
+export const GIS_ORIGINS = ['https://sacredshelves.com', 'https://www.sacredshelves.com', 'https://freelybible.vercel.app', 'http://localhost:3000']
 
 export function gisAllowedOrigin(origin: string): boolean {
   return GIS_ORIGINS.includes(origin)
