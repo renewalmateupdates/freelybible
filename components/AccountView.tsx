@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react'
 import { Check } from 'lucide-react'
 import { PageTitle } from '@/components/ui'
-import { deleteCloudCopy, openBillingPortal, openCheckout, refreshMembership, signInWithEmail, signInWithGoogle, signOut, startAccount, syncNow, useAccount } from '@/lib/account'
+import { deleteCloudCopy, openBillingPortal, openCheckout, refreshMembership, signInWithEmail, signOut, startAccount, syncNow, useAccount } from '@/lib/account'
 import { ACCOUNTS_ON, API_BASE, PLUS, PLUS_FEATURES } from '@/lib/membership'
 import { isNativeApp } from '@/lib/install'
+import GoogleButton from '@/components/GoogleButton'
 
 export default function AccountView() {
   const a = useAccount()
@@ -56,9 +57,7 @@ export default function AccountView() {
             <p className="text-ink-2">Check your email for a sign-in link. Open it on this device.</p>
           ) : (
             <>
-              <button onClick={() => run('google', signInWithGoogle)} disabled={!!busy} className="h-11 w-full rounded-full border border-line font-semibold hover:bg-surface-2 disabled:opacity-50">
-                Continue with Google
-              </button>
+              <GoogleButton onError={setError} />
               <div className="my-4 text-center text-xs text-ink-3">or</div>
               <label htmlFor="acct-email" className="text-sm font-semibold">Email</label>
               <input id="acct-email" type="email" autoCapitalize="none" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="mt-1 h-11 w-full rounded-lg border border-line bg-bg px-3 text-base" />

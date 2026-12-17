@@ -72,6 +72,19 @@ export async function signInWithGoogle() {
   if (error) throw error
 }
 
+/** Signs in with the ID token from Google's own button (components/GoogleButton.tsx). */
+export async function signInWithGoogleIdToken(token: string, nonce: string) {
+  const sb = await getClient()
+  started = true
+  const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token, nonce })
+  if (error) throw error
+  if (!acct.user) {
+    const { data } = await sb.auth.getSession()
+    await onUser(data.session?.user ?? null)
+    sb.auth.onAuthStateChange((_e, session) => { void onUser(session?.user ?? null) })
+  }
+}
+
 export async function signOut() {
   const sb = await getClient()
   await sb.auth.signOut()
