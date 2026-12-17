@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { startAccount } from '@/lib/account'
 import { BookOpen, Bookmark, CalendarCheck, Download, House, Search, Settings, Sparkles } from 'lucide-react'
 import { useInstall } from '@/lib/install'
 import Logo from './Logo'
@@ -28,6 +29,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const immersive = pathname.startsWith('/feed')
   const install = useInstall()
   const [installOpen, setInstallOpen] = useState(false)
+  // Loads accounts only for someone who signed in before (or is coming back from a sign-in link).
+  useEffect(() => startAccount(), [])
 
   return (
     <div className="flex min-h-dvh flex-col">

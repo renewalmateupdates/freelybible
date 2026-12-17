@@ -1,29 +1,18 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { MessageCircleQuestion } from 'lucide-react'
+import { ASK_URL, AskLimit, askShelby } from '@/lib/ask'
+import { useAccount } from '@/lib/account'
+import { PLUS } from '@/lib/membership'
 
-// "Ask about this passage": the study buddy. Free with a daily limit while it runs on a
-// free AI plan (see COSTS.md). The question and the chapter go to our small server,
-// which asks Google's Gemini; nothing else about the reader is sent or kept.
+// "Ask about this passage": Shelby, the study companion. PLUS.freeDaily answers a day
+// free, PLUS.memberDaily with Sacred Shelves Plus. The question and the chapter go to our
+// small server, which asks Google's Gemini; nothing else about the reader is sent or kept.
 
-export const ASK_URL = process.env.NEXT_PUBLIC_ASK_URL ?? ''
-export const DAILY_LIMIT = 10
-const DEVICE_KEY = 'freely:v1:device'
+export { ASK_URL }
 const COUNT_KEY = 'freely:v1:askCount'
-
-function deviceId() {
-  try {
-    let id = localStorage.getItem(DEVICE_KEY)
-    if (!id) {
-      id = (crypto.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^a-z0-9-]/gi, '')
-      localStorage.setItem(DEVICE_KEY, id)
-    }
-    return id
-  } catch {
-    return 'anonymous-device'
-  }
-}
 
 function today() {
   return new Date().toISOString().slice(0, 10)
@@ -45,6 +34,9 @@ export default function AskPanel({ reference, book, passage }: { reference: stri
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [used, setUsed] = useState(0)
+  const [upgrade, setUpgrade] = useState(false)
+  const { member } = useAccount()
+  const DAILY_LIMIT = member ? PLUS.memberDaily : PLUS.freeDaily
 
   useEffect(() => {
     setAnswer('')
@@ -68,7 +60,7 @@ export default function AskPanel({ reference, book, passage }: { reference: stri
           className="flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink-2 hover:bg-surface-2"
         >
           <MessageCircleQuestion className="h-4 w-4" />
-          Ask about this passage
+          Ask Shelby about this passage
         </button>
       </div>
     )
@@ -81,22 +73,17 @@ export default function AskPanel({ reference, book, passage }: { reference: stri
     setBusy(true)
     setError('')
     setAnswer('')
+    setUpgrade(false)
     try {
-      const res = await fetch(ASK_URL, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question: question.trim(), passage, reference, book, device: deviceId() }),
-      })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(data?.error || 'Something went wrong. Try again.')
-      setAnswer(String(data.answer ?? ''))
+      setAnswer(await askShelby({ question: question.trim(), passage, reference, book }))
       const n = used + 1
       setUsed(n)
       try {
         localStorage.setItem(COUNT_KEY, JSON.stringify({ day: today(), n }))
       } catch {}
     } catch (e) {
-      setError(e instanceof Error && e.message !== 'Failed to fetch' ? e.message : 'Could not reach the study buddy. Check your connection.')
+      setError(e instanceof Error ? e.message : 'Something went wrong. Try again.')
+      if (e instanceof AskLimit) { setUpgrade(e.upgrade); setUsed(DAILY_LIMIT) }
     } finally {
       setBusy(false)
     }
@@ -126,10 +113,15 @@ export default function AskPanel({ reference, book, passage }: { reference: stri
         <span className="text-xs text-ink-3">{left === 0 ? 'No questions left today. It resets tomorrow.' : `${left} of ${DAILY_LIMIT} questions left today`}</span>
       </div>
       {error && <p className="mt-3 text-sm text-ink-2">{error}</p>}
+      {(upgrade || (left === 0 && !member)) && (
+        <Link href="/account/" className="mt-2 inline-block text-sm font-semibold text-accent">
+          Get {PLUS.name}: {PLUS.memberDaily} answers a day →
+        </Link>
+      )}
       {answer && <div className="mt-3 whitespace-pre-wrap rounded-lg bg-surface-2 p-3 text-[15px] leading-relaxed">{answer}</div>}
       <p className="mt-3 text-xs text-ink-3">
-        Free while it runs on a free AI plan. Your question and this chapter go to Google&apos;s Gemini, which may use them to
-        improve its models, so leave out anything personal. AI can be wrong, and it is not a pastor, rabbi, imam or teacher.
+        Your question and this chapter go to Google&apos;s Gemini, which may use them to improve its models, so leave out
+        anything personal. AI can be wrong, and it is not a pastor, rabbi, imam or teacher.
       </p>
     </div>
   )

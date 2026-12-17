@@ -307,3 +307,16 @@ export function useTranslation(c: string, translations: string[]): string {
   const chosen = useStore((s) => s.settings.translations[c])
   return chosen && translations.includes(chosen) ? chosen : translations[0]
 }
+
+// ---- sync (lib/account.ts): read and replace the saved state, and hear every change.
+
+/** Calls back after every change to what the reader saved. Returns the unsubscribe. */
+export function onSavedChange(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
+}
+
+/** Replaces the reader's saved verses, notes and plans (settings stay this device's). */
+export function replaceSaved(next: Pick<State, 'highlights' | 'marks' | 'notes' | 'bookmarks' | 'plans'>) {
+  set((s) => ({ ...s, highlights: next.highlights, marks: next.marks, notes: next.notes, bookmarks: next.bookmarks, plans: next.plans }))
+}

@@ -43,12 +43,14 @@ anyone, and put the source and date next to the number when you do.
 - **Price:** free. Some recordings hold a few chapters; the player says so. Bible collection only for now; other collections need their own public domain recordings.
 - Professional narrations are licensed and would need their own price.
 
-### AI study buddy, "ask about this passage" (planned: $4.99/month, decided Nov 2026)
-- **What it needs:** a call to an AI model for every question.
-- **Cost per question (verify):** tokens in × input price + tokens out × output price. A question with a passage attached is roughly 1,500 tokens in and 400 out. On a small, fast model that is around a tenth of a cent.
-- **Price:** **$4.99 a month** with a fair-use cap, chosen over small packs because Stripe's 30-cent fee eats a third of a $1 purchase. Recheck the cap whenever the AI provider changes its prices, and publish what it is built on and what it cannot do.
-- **Guardrails:** a hard daily cap per device, so a bug or an abuser cannot run up a bill.
-- **Built Dec 9, 2026, free first (Joshua's call):** `ask-server/` (one Vercel function holding a Gemini key from a project with no billing account, so its cost is $0 and the worst case is Google's own free limits) and the "Ask about this passage" panel. 10 questions a day per device. The panel says questions go to Google, which may use free-tier questions to improve its models. The $4.99 plan waits for the ownership decision and for real usage. Setup steps: `ask-server/README.md`.
+### Sacred Shelves Plus (live Dec 17, 2026: $4.99 a month or $39.99 a year)
+- **Joshua's call, Dec 17, 2026:** every book and every feature that costs nothing stays free, and one optional membership pays for the AI companion and the project's growth. This replaces the earlier "at cost only" pricing for the AI buddy.
+- **What it includes:** Ask Shelby, 60 answers a day (5 a day free without Plus), and "Explain" on any tapped verse. Accounts and sync are free for everyone.
+- **What it costs us (verify):** Gemini runs on a key from a project with no billing account, so $0 until it outgrows Google's free limits; then about a tenth of a cent an answer, so even 60 a day every day is under $2 a month a member. Supabase's free plan holds the accounts. Stripe takes 2.9% + 30 cents a payment (about 45 cents of $4.99).
+- **How it works:** `ask-server/membership.mjs` opens Stripe Checkout with `price_data` (no Stripe products to create) and finds members by subscription metadata `sacred_user`. No payments table and no webhook. The app's copy of the prices is `lib/membership.ts`; `scripts/membership.test.mjs` keeps them equal.
+- **App stores:** the iOS and Android apps sell nothing (store rules require their own purchase systems for subscriptions). A member who joined on the web signs in there and gets Plus.
+- **Free-tier note:** Google may use free-tier questions to improve its models; the app says so. Moving members to a billed key is the step to take once revenue covers it.
+- Setup steps: `ask-server/README.md`.
 
 ### Modern copyrighted translations: NIV, ESV, NLT, CSB, NKJV, NASB (not built)
 - **Owners:** Biblica (NIV, licensed through HarperCollins), Crossway (ESV), Tyndale (NLT), Lifeway (CSB), HarperCollins (NKJV), Lockman Foundation (NASB).
@@ -59,4 +61,4 @@ anyone, and put the source and date next to the number when you do.
 
 - **In-app purchases:** Apple and Google take 15% from small developers. Any paid pack must include that in its price.
 - **Donations:** on iOS, tips and donations to a developer generally have to go through in-app purchase. Approved nonprofits can link out to an external donation page instead (App Store Review Guidelines 3.1.1 and 3.2.1(vi)).
-- **Money and ownership** are not decided yet: who owns the app (Gilgamesh Enterprise LLC or a nonprofit) and whether to take donations at all.
+- **Ownership:** The Sacred Shelves has no entity of its own yet; Plus is sold through the Stripe account whose key is set on the server (STRIPE_SECRET_KEY): decide which business that is before taking the first payment.

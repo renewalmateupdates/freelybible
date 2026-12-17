@@ -1,5 +1,6 @@
-// The motto, applied: everything that costs nothing to run is free, and anything that
-// costs money is priced at what it costs. Shown on /about/#costs. Detail in COSTS.md.
+// The motto, applied: every book, and everything that costs nothing to run, is free.
+// One optional membership, Sacred Shelves Plus (lib/membership.ts), pays for the AI
+// study companion and keeps the project going. Shown on /about/#costs. Detail in COSTS.md.
 
 export const FREE_FEATURES = [
   'Nine holy books: the Bible (four translations), the Catholic Bible, the Tanakh, the Quran in Arabic and English, the Bhagavad Gita, the Dhammapada, the Tao Te Ching, the Analects and the Book of Mormon, readable offline',
@@ -11,6 +12,9 @@ export const FREE_FEATURES = [
   'More than 30 reading plans with progress tracking',
   'Cross-references and side-by-side translation comparison',
   'Backing up your notes to a file',
+  'An optional account that keeps your highlights, notes and plans on every device',
+  'Downloading any book as a plain text file to keep',
+  'Five questions a day to Shelby, the AI study companion',
 ]
 
 export type CostItem = {
@@ -36,8 +40,8 @@ export const COST_ITEMS: CostItem[] = [
   {
     name: 'Optional accounts that sync your notes across devices',
     whyItCosts: 'Needs a server to hold your notes. Free server plans cover tens of thousands of readers.',
-    price: 'Free while it fits a free server plan. If it outgrows that, the cost is shared at cost, about $1 a year.',
-    status: 'planned',
+    price: 'Free.',
+    status: 'live',
   },
   {
     name: 'Audio Bible',
@@ -46,10 +50,10 @@ export const COST_ITEMS: CostItem[] = [
     status: 'live',
   },
   {
-    name: 'AI study buddy',
+    name: 'Shelby, the AI study companion',
     whyItCosts: 'Every question asked of an AI model is billed by the AI company, roughly a tenth of a cent each.',
-    price: 'Free, 10 questions a day, while it runs on a free AI plan. If it ever outgrows that, $4.99 a month with a fair-use cap, which covers the questions, the app store fee and the card fee. Everything else stays free.',
-    status: 'planned',
+    price: 'Five answers a day free. Sacred Shelves Plus ($4.99 a month or $39.99 a year) gives 60 a day and taps any verse for an explanation. Plus also pays for the app store fees and new work on the app. Every book stays free.',
+    status: 'live',
   },
   {
     name: 'NIV, ESV, NLT and other modern translations',

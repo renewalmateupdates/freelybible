@@ -9,7 +9,6 @@ export const MAX_PASSAGE = 8_000
 // Per device and per address, per server instance and day. The app keeps its own daily
 // count too; this is the backstop. A free-tier key has no billing, so the worst an abuser
 // can do is hit Google's own free limits, never run up a bill.
-export const DAILY_PER_DEVICE = 10
 export const DAILY_PER_ADDRESS = 40
 
 export const ALLOWED_ORIGINS = [
@@ -35,6 +34,14 @@ export function readBody(body) {
   const reference = typeof body.reference === 'string' ? body.reference.trim().slice(0, 120) : ''
   const book = typeof body.book === 'string' ? body.book.trim().slice(0, 120) : ''
   const device = typeof body.device === 'string' ? body.device.trim() : ''
+  // "Explain" on a tapped verse: the verse is the question, the chapter is the context.
+  const verse = typeof body.verse === 'string' ? body.verse.trim().slice(0, 2_000) : ''
+  if (body.mode === 'explain') {
+    if (!verse) return { ok: false, error: 'Tap a verse first.' }
+    if (!passage || !reference) return { ok: false, error: 'Open a chapter first.' }
+    if (!/^[a-z0-9-]{8,64}$/i.test(device)) return { ok: false, error: 'Missing device id.' }
+    return { ok: true, value: { mode: 'explain', verse, question: '', passage: passage.slice(0, MAX_PASSAGE), reference, book, device } }
+  }
   if (!question) return { ok: false, error: 'Ask a question.' }
   if (question.length > MAX_QUESTION) return { ok: false, error: `Keep the question under ${MAX_QUESTION} characters.` }
   if (!passage || !reference) return { ok: false, error: 'Open a chapter first.' }
@@ -42,7 +49,19 @@ export function readBody(body) {
   return { ok: true, value: { question, passage: passage.slice(0, MAX_PASSAGE), reference, book, device } }
 }
 
-export function buildPrompt({ question, passage, reference, book }) {
+export function buildPrompt({ mode, verse, question, passage, reference, book }) {
+  if (mode === 'explain') {
+    const system = [
+      'You are Shelby, a warm study companion inside an app for reading holy books from many traditions.',
+      'Explain the one verse the reader tapped, in its chapter. Cover: what it says in plain words, the context around it, any word or name a modern reader may not know, and how major traditions have understood it.',
+      'Where traditions or scholars disagree, say so briefly and fairly; do not declare one faith or denomination correct.',
+      'If you are not sure of something, say so. Do not invent quotations or sources.',
+      'Use short paragraphs, no headings, under 300 words.',
+      'You are not a member of the clergy. For matters of personal faith, grief, or crisis, gently suggest talking with someone they trust.',
+    ].join(' ')
+    const user = `${book ? `${book}, ` : ''}${reference}\n\nThe verse to explain:\n${verse}\n\nThe whole chapter, for context:\n${passage}`
+    return { system, user }
+  }
   const system = [
     'You are a study companion inside a free app for reading holy books from many traditions.',
     'Answer the reader\'s question about the passage below. Ground every point in the passage or in widely known scholarship and tradition, and name the tradition when you describe an interpretation.',

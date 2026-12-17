@@ -23,3 +23,26 @@ a free-tier key may be used by Google to improve its models; the app says so.
 
 Models are tried in order (`MODELS` in `lib.mjs`), 10 seconds each, because Google
 retires and overloads models without warning. Update the list when one is retired.
+
+## Accounts and Sacred Shelves Plus (added Dec 17, 2026)
+
+The same server answers `GET/POST /api/membership` (who is a member, Stripe Checkout,
+Stripe's billing page). Stripe is the record: a subscription's metadata `sacred_user`
+holds the reader's account id. No webhook and no payments table.
+
+Setup, once:
+
+1. **Supabase:** create a free project for The Sacred Shelves (not SocialMate's). Run
+   `supabase/reader_state.sql` in its SQL editor. Authentication > URL Configuration:
+   Site URL `https://freelybible.vercel.app`, and add `https://freelybible.vercel.app/account/`
+   (and the real domain later) to Redirect URLs. Google sign-in is optional
+   (Authentication > Providers > Google).
+2. **The app's Vercel project (`freelybible`):** set `NEXT_PUBLIC_SUPABASE_URL` and
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Supabase > Project Settings > API). Redeploy.
+3. **This server's Vercel project:** set `SUPABASE_URL`, `SUPABASE_ANON_KEY` (same two
+   values) and `STRIPE_SECRET_KEY` (a restricted key with write access to Checkout
+   Sessions and Billing Portal, read access to Subscriptions). Redeploy.
+4. **Stripe:** Settings > Billing > Customer portal: turn it on (cancel and switch plan).
+
+Limits: 5 answers a day per device for everyone, 60 a day per account for members
+(`FREE_DAILY`, `MEMBER_DAILY` in `membership.mjs`; the app's copy is `lib/membership.ts`).
