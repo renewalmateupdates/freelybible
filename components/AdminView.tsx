@@ -11,10 +11,38 @@ type Stats = {
   missing: string[]
   synced: number | null
   accounts: { total: number; confirmed: number; new7: number; new30: number; active7: number; provider: Record<string, number>; recent: Recent[] } | null
+  funnel: { steps: { event: string; visitors: number }[]; side: { event: string; visitors: number }[]; sources: [string, number][]; landings: [string, number][]; reasons: [string, number][]; events: number } | null
   plus: { active: number; monthly: number; yearly: number; cancelling: number; pastDue: number; mrrCents: number } | null
 }
 
 const day = (s: string | null) => (s ? new Date(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'never')
+
+const STEP_LABEL: Record<string, string> = {
+  visit: 'Visited', read_opened: 'Opened a chapter', gate_shown: 'Hit the account prompt', signup_completed: 'Created an account',
+  study_action: 'Highlighted, noted or saved', offline_downloaded: 'Downloaded for offline', ask_used: 'Asked Shelby', plus_checkout: 'Opened Plus checkout',
+  merch_clicked: 'Clicked merch', give_clicked: 'Clicked SM-Give', app_installed: 'Installed the app', share_made: 'Shared a verse',
+}
+
+function Funnel({ f }: { f: NonNullable<Stats['funnel']> | null | undefined }) {
+  if (!f) return <p className="mt-2 text-sm text-ink-2">No funnel data yet. If this stays empty, run supabase/funnel_events.sql in Supabase.</p>
+  const top = f.steps[0]?.visitors || 1
+  const list = (rows: [string, number][]) => (rows.length ? rows.map(([k, n]) => `${k} ${n}`).join(' · ') : 'none yet')
+  return (
+    <div className="mt-2 space-y-2">
+      {f.steps.map((s) => (
+        <div key={s.event} className="flex items-center gap-3 text-sm">
+          <span className="w-52 shrink-0 text-ink-2">{STEP_LABEL[s.event] ?? s.event}</span>
+          <span className="h-2 rounded-full bg-accent" style={{ width: `${Math.max(2, (s.visitors / top) * 100) * 0.5}%` }} />
+          <span className="tabular-nums">{s.visitors}</span>
+        </div>
+      ))}
+      <p className="pt-2 text-sm text-ink-2">Also: {f.side.map((s) => `${STEP_LABEL[s.event] ?? s.event} ${s.visitors}`).join(' · ')}</p>
+      <p className="text-sm text-ink-2">Came from: {list(f.sources)}</p>
+      <p className="text-sm text-ink-2">Landed on: {list(f.landings)}</p>
+      <p className="text-sm text-ink-2">Account prompt shown for: {list(f.reasons)}</p>
+    </div>
+  )
+}
 
 function Tile({ label, value, note }: { label: string; value: string | number; note?: string }) {
   return (
@@ -81,6 +109,10 @@ export default function AdminView() {
         <Tile label="Signed in, 7 days" value={acc?.active7 ?? '–'} />
       </div>
       {acc && <p className="mt-2 text-sm opacity-80">By sign-in: {Object.entries(acc.provider).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}</p>}
+
+      <h2 className="mt-6 font-semibold">Funnel, last 30 days</h2>
+      <p className="text-xs text-ink-2">Distinct visitors per step, counted in this browser's visitor id, not accounts.</p>
+      <Funnel f={stats?.funnel} />
 
       <h2 className="mt-6 font-semibold">Sacred Shelves Plus</h2>
       <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">

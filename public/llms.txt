@@ -23,6 +23,23 @@ The Sacred Shelves is a free web app for reading the world's sacred texts in one
 - Reading plans and a verse feed
 - Search across texts
 - Free to read with no account, and no ads
+- Ask Shelby, an AI study companion: 5 answers a day free with an account; Sacred Shelves Plus ($4.99 a month or $39.99 a year) gives 60 a day
+
+## Guides
+
+- [Why The Sacred Shelves is free](https://sacredshelves.com/blog/why-the-sacred-shelves-is-free/)
+- [Read the whole Bible free, in four translations](https://sacredshelves.com/blog/read-the-bible-free-four-translations/)
+- [Read the Catholic Bible free: Douay-Rheims and the CPDV](https://sacredshelves.com/blog/read-the-catholic-bible-douay-rheims-free/)
+- [Read the Quran free, in Arabic and English](https://sacredshelves.com/blog/read-the-quran-arabic-english-free/)
+- [The Gita, Dhammapada, Tao Te Ching and Analects, free](https://sacredshelves.com/blog/eastern-classics-gita-dhammapada-tao-te-ching-analects/)
+
+## Common questions
+
+- Is it free? Yes. Every book is free to read with no ads and no paywall. A free account adds highlights, notes, reading plans and offline downloads.
+- Do I need an account to read? No. Reading is open to everyone.
+- Does it work offline? Yes, with a free account: download a book or the whole library from Settings.
+- Which translations? All public domain: BSB, KJV, NHEB and ASV (Bible); Douay-Rheims and CPDV (Catholic); JPS 1917 (Tanakh); Arabic with Pickthall (Quran); Arnold (Gita); Muller (Dhammapada); Legge (Tao Te Ching, Analects).
+- Who runs it? Gilgamesh Enterprise LLC. 25% of merch profit goes to SM-Give (https://socialmate.studio/give).
 
 ## Who makes it
 

@@ -30,6 +30,7 @@ import {
   translationById,
 } from '@/lib/library'
 import { getChapter } from '@/lib/data'
+import { track } from '@/lib/track'
 import {
   HIGHLIGHT_COLORS,
   addMark,
@@ -105,6 +106,8 @@ export default function ChapterReader({
   const t = translationById(text?.t ?? translation)
   const verses = text?.verses ?? []
   const wantOriginal = Boolean(col.original && showOriginal && translation !== col.original)
+
+  useEffect(() => track('read_opened', { collection: col.id }, { once: true }), [col.id])
 
   // Load the reader's translation unless it is the pre-rendered one.
   useEffect(() => {

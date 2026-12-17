@@ -1,5 +1,7 @@
 'use client'
 
+import { track } from './track'
+
 import { ACCOUNTS_ON } from './membership'
 
 // Reading is open to everyone. Studying (highlights, notes, bookmarks, plans, Ask Shelby)
@@ -31,7 +33,11 @@ export function canStudy(): boolean {
 
 /** True when allowed; otherwise asks the reader to sign in and returns false. */
 export function requireAccount(reason: GateReason): boolean {
-  if (canStudy()) return true
+  if (canStudy()) {
+    if (reason !== 'offline' && reason !== 'ask') track('study_action', { reason }, { once: true })
+    return true
+  }
+  track('gate_shown', { reason })
   listeners.forEach((l) => l(reason))
   return false
 }

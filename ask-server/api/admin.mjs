@@ -1,5 +1,6 @@
 // GET /api/admin: the owner's numbers (ask-server/admin.mjs). Signed-in admins only.
 import { cors, caller } from '../http.mjs'
+import { fetchEvents, summarizeFunnel } from '../funnel.mjs'
 import { isAdmin, summarizeUsers, summarizeSubs, listAllUsers, countSynced, listPlusSubs } from '../admin.mjs'
 
 export default async function handler(req, res) {
@@ -12,12 +13,14 @@ export default async function handler(req, res) {
   const service = process.env.SUPABASE_SERVICE_ROLE_KEY
   const stripeKey = process.env.STRIPE_SECRET_KEY
   res.setHeader('Cache-Control', 'no-store')
-  const out = { generatedAt: new Date().toISOString(), accounts: null, synced: null, plus: null, missing: [] }
+  const out = { generatedAt: new Date().toISOString(), accounts: null, synced: null, funnel: null, plus: null, missing: [] }
   if (!service) out.missing.push('SUPABASE_SERVICE_ROLE_KEY')
   if (!stripeKey) out.missing.push('STRIPE_SECRET_KEY')
   const jobs = []
   if (service) {
     jobs.push(listAllUsers(url, service).then((u) => { out.accounts = summarizeUsers(u) }).catch((e) => console.warn('[admin] users', e.message)))
+    const since = new Date(Date.now() - 30 * 86_400_000).toISOString()
+    jobs.push(fetchEvents(url, service, since).then((rows) => { out.funnel = summarizeFunnel(rows) }).catch((e) => console.warn('[admin] funnel', e.message)))
     jobs.push(countSynced(url, service).then((n) => { out.synced = n }).catch((e) => console.warn('[admin] synced', e.message)))
   }
   if (stripeKey) jobs.push(listPlusSubs(stripeKey).then((s) => { out.plus = summarizeSubs(s) }).catch((e) => console.warn('[admin] stripe', e.message)))

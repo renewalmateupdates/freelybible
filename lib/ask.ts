@@ -3,6 +3,7 @@
 import { accessToken } from './account'
 import { requireAccount } from './gate'
 import { PLUS } from './membership'
+import { track } from './track'
 
 // Calls to Shelby, the study companion (ask-server/api/ask.mjs). Signed-in members are
 // recognised by their account and get PLUS.memberDaily answers; everyone else gets
@@ -44,5 +45,6 @@ export async function askShelby(body: { mode?: 'explain'; question?: string; ver
   const data = await res.json().catch(() => ({}))
   if (res.status === 429) throw new AskLimit(data?.error || `That's today's ${PLUS.freeDaily} free answers.`, Boolean(data?.upgrade))
   if (!res.ok) throw new Error(data?.error || 'Something went wrong. Try again.')
+  track('ask_used', { mode: body.mode ?? 'question' })
   return String(data.answer ?? '')
 }

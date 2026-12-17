@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/lib/track'
 import Link from 'next/link'
 import { ArrowRight, BookOpen, Download, EyeOff, HeartHandshake, WifiOff } from 'lucide-react'
 import Bookshelf from '@/components/library/Bookshelf'
@@ -97,9 +98,9 @@ export default function Landing() {
         <h2 className="mt-2 font-serif text-2xl font-semibold">Wear the shelves</h2>
         <p className="mt-2 max-w-xl text-ink-2">
           Tees, hoodies, mugs and stickers that keep the app free for everyone. {GIVE_LINE}{' '}
-          <a href={GIVE_URL} target="_blank" rel="noopener" className="text-accent underline">About SM-Give</a>
+          <a href={GIVE_URL} target="_blank" rel="noopener" onClick={() => track('give_clicked', { from: 'landing' })} className="text-accent underline">About SM-Give</a>
         </p>
-        <a href={MERCH_URL} target="_blank" rel="noopener" className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-ink">
+        <a href={MERCH_URL} target="_blank" rel="noopener" onClick={() => track('merch_clicked', { from: 'landing' })} className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-ink">
           Shop the merch <ArrowRight className="h-4 w-4" />
         </a>
       </section>

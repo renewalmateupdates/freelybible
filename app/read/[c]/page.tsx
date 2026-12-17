@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const col = collectionById(c)
   const intro = INTROS[c]
   const title = intro?.title ?? `${col.name}: read free`
-  const description = intro ? intro.description : `${col.description} Free to read, with no ads or account.`
+  const description = intro ? intro.description : `${col.description} Free to read, with no ads.`
   return { title, description, alternates: { canonical: `/read/${c}/` } }
 }
 

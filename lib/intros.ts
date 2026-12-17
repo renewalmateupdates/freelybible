@@ -15,7 +15,7 @@ export type Intro = {
 
 export const INTROS: Record<string, Intro> = {
   bible: {
-    description: 'Read the whole Bible free in four public domain translations: the BSB, KJV, NHEB and ASV. Works offline, with no ads or account.',
+    description: 'Read the whole Bible free in four public domain translations: the BSB, KJV, NHEB and ASV. No ads; a free account adds notes and offline reading.',
     title: 'Read the Bible free online',
     what: [
       'The Protestant Bible has two parts. The Old Testament holds the Law, the history of Israel, the Psalms and the prophets. The New Testament holds the four Gospels about the life of Jesus, the Acts of the Apostles, the letters of Paul and others, and Revelation.',
@@ -72,7 +72,7 @@ export const INTROS: Record<string, Intro> = {
     ],
   },
   quran: {
-    description: 'Read the Quran free in Arabic and in Pickthall\u2019s English translation, surah by surah. Works offline, with no ads or account.',
+    description: 'Read the Quran free in Arabic and in Pickthall\u2019s English translation, surah by surah. No ads; a free account adds notes and offline reading.',
     title: 'Read the Quran free online, in Arabic and English',
     what: [
       'The Quran is the holy book of Islam, revealed to the Prophet Muhammad over about 23 years. It is arranged in surahs (chapters) of verses (ayat), from the short opening prayer, Al-Fatiha, to the long surahs that follow and the very short ones at the end.',
@@ -91,7 +91,7 @@ export const INTROS: Record<string, Intro> = {
     ],
   },
   gita: {
-    description: 'Read the Bhagavad Gita free in Edwin Arnold\u2019s The Song Celestial, chapter by chapter. Works offline, with no ads or account.',
+    description: 'Read the Bhagavad Gita free in Edwin Arnold\u2019s The Song Celestial, chapter by chapter. No ads; a free account adds notes and offline reading.',
     title: 'Read the Bhagavad Gita free online',
     what: [
       'The Bhagavad Gita, the "Song of God", is a dialogue between the prince Arjuna and Krishna on a battlefield, just before a war Arjuna does not want to fight. It is part of the Mahabharata, the great Sanskrit epic, and is one of the most read texts of Hinduism.',
@@ -109,7 +109,7 @@ export const INTROS: Record<string, Intro> = {
     ],
   },
   dhammapada: {
-    description: 'Read the Dhammapada, the Buddha\u2019s sayings in verse, free in Max M\u00fcller\u2019s translation. Works offline, with no ads or account.',
+    description: 'Read the Dhammapada, the Buddha\u2019s sayings in verse, free in Max M\u00fcller\u2019s translation. No ads; a free account adds notes and offline reading.',
     title: 'Read the Dhammapada free online',
     what: [
       'The Dhammapada is a collection of the Buddha’s sayings in short verses, grouped into chapters by theme: the mind, anger, the wise, happiness and more. It belongs to the Pali Canon of Theravada Buddhism and is one of the best-loved Buddhist texts.',
@@ -127,7 +127,7 @@ export const INTROS: Record<string, Intro> = {
     ],
   },
   'tao-te-ching': {
-    description: 'Read the Tao Te Ching free in James Legge\u2019s translation, all 81 chapters. Works offline, with no ads or account.',
+    description: 'Read the Tao Te Ching free in James Legge\u2019s translation, all 81 chapters. No ads; a free account adds notes and offline reading.',
     title: 'Read the Tao Te Ching free online',
     what: [
       'The Tao Te Ching is a short classic of Chinese philosophy, traditionally credited to Laozi. Its brief chapters describe the Tao, the way of things, and a life of simplicity, humility and doing without forcing. It is the founding text of Taoism.',
@@ -145,7 +145,7 @@ export const INTROS: Record<string, Intro> = {
     ],
   },
   analects: {
-    description: 'Read the Analects of Confucius free in James Legge\u2019s translation, book by book. Works offline, with no ads or account.',
+    description: 'Read the Analects of Confucius free in James Legge\u2019s translation, book by book. No ads; a free account adds notes and offline reading.',
     title: 'Read the Analects of Confucius free online',
     what: [
       'The Analects are the sayings of Confucius and his disciples, gathered by his followers after his death. In short passages they talk about learning, goodness, ritual, family and how to govern well. They are the central text of Confucianism.',
@@ -163,7 +163,7 @@ export const INTROS: Record<string, Intro> = {
     ],
   },
   'book-of-mormon': {
-    description: 'Read the Book of Mormon free, from 1 Nephi to Moroni, in a public domain text. Works offline, with no ads or account.',
+    description: 'Read the Book of Mormon free, from 1 Nephi to Moroni, in a public domain text. No ads; a free account adds notes and offline reading.',
     title: 'Read the Book of Mormon free online',
     what: [
       'The Book of Mormon was published by Joseph Smith in 1830 and is scripture for The Church of Jesus Christ of Latter-day Saints and other churches of the Latter Day Saint movement, read alongside the Bible. It tells of peoples in the ancient Americas, from 1 Nephi to Moroni.',
