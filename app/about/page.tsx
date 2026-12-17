@@ -8,7 +8,7 @@ import { PageTitle } from '@/components/ui'
 export const metadata: Metadata = {
   title: 'Why The Sacred Shelves is free',
   description:
-    'The Sacred Shelves is free because these books belong to everyone. No ads, no account, no paywall. Here is exactly what costs money and how it is priced.',
+    'The Sacred Shelves is free because these books belong to everyone. No ads, no account needed, no paywall. Here is exactly what costs money and how it is priced.',
 }
 
 const STATUS_LABEL = { live: 'In the app', planned: 'Planned', 'not built': 'Not built yet' } as const
@@ -18,7 +18,7 @@ export default function AboutPage() {
     <div className="mx-auto max-w-3xl px-4 py-8">
       <PageTitle eyebrow="About" title="Free because these books belong to everyone">
         The Sacred Shelves gives away everything that costs nothing to run, and only charges for something if it costs money, at
-        what it costs. No ads. No account. No selling your data.
+        what it costs. No ads. No account needed. No selling your data.
       </PageTitle>
 
       <section className="mt-8">
@@ -57,9 +57,8 @@ export default function AboutPage() {
       <section className="mt-12">
         <h2 className="font-serif text-xl font-semibold">Your privacy</h2>
         <p className="mt-2 text-ink-2">
-          There is no account and no ads. Your highlights, notes and plans are stored on your device and never leave it
-          unless you export a backup yourself. We count anonymous page visits with Vercel Web Analytics, which uses no
-          cookies and collects no personal data, so we know which pages people use.
+          Reading needs no account and there are no ads. Your highlights, notes and plans stay on your device unless you sign in to
+          sync them. The <Link className="text-accent underline" href="/privacy/">privacy page</Link> lists everything that leaves it.
         </p>
       </section>
 
