@@ -109,6 +109,11 @@ async function api(path: string, init: RequestInit = {}) {
   return data
 }
 
+/** The owner's numbers for /admin (ask-server/admin.mjs). Anyone else gets "This page is for the owner." */
+export async function loadAdminStats() {
+  return api('/api/admin')
+}
+
 export async function refreshMembership() {
   if (!API_BASE || !acct.user) return
   try {
