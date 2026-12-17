@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { startAccount } from '@/lib/account'
-import { BookOpen, Bookmark, CalendarCheck, Download, House, Search, Settings, Sparkles } from 'lucide-react'
+import { startAccount, useAccount } from '@/lib/account'
+import { BookOpen, Bookmark, CalendarCheck, Download, House, Search, Settings, Sparkles, UserRound } from 'lucide-react'
 import { useInstall } from '@/lib/install'
 import Logo from './Logo'
 import InstallSheet from './InstallSheet'
@@ -12,6 +12,7 @@ import OfflineAuto from './OfflineAuto'
 import Onboarding from './library/Onboarding'
 import { JoinReadingNow } from '@/lib/presence'
 import MerchBanner from './MerchBanner'
+import GateSheet from './GateSheet'
 
 const NAV = [
   { href: '/', label: 'Home', icon: House },
@@ -31,13 +32,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const immersive = pathname.startsWith('/feed')
   const install = useInstall()
   const [installOpen, setInstallOpen] = useState(false)
+  const account = useAccount()
   // Loads accounts only for someone who signed in before (or is coming back from a sign-in link).
   useEffect(() => startAccount(), [])
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="pt-safe sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-3xl items-center gap-2 px-4">
+      <header className="pt-safe sticky top-0 z-30 border-b border-line/70 bg-bg/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-4">
           <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md py-1 pr-2" aria-label="The Sacred Shelves home">
             <Logo className="h-7 w-7 text-accent" />
             <span className="whitespace-nowrap font-serif text-lg font-semibold tracking-tight">Sacred Shelves</span>
@@ -48,7 +50,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 key={href}
                 href={href}
                 className={`rounded-md px-3 py-2 text-sm font-medium ${
-                  isActive(pathname, href) ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-2'
+                  isActive(pathname, href) ? 'bg-night text-on-night shadow-sm' : 'text-ink-2 hover:bg-surface-2'
                 }`}
               >
                 {label}
@@ -60,7 +62,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 onClick={() => setInstallOpen(true)}
                 aria-label="Get the app"
-                className="mr-1 inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-3 text-sm font-semibold text-accent-ink"
+                className="mr-1 inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-accent/30 px-3 text-sm font-semibold text-accent hover:bg-accent-soft"
               >
                 <Download className="h-4 w-4" />
                 <span className="hidden min-[400px]:inline">Get app</span>
@@ -72,6 +74,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               className="grid h-11 w-11 place-items-center rounded-full text-ink-2 hover:bg-surface-2"
             >
               <Search className="h-5 w-5" />
+            </Link>
+            <Link
+              href="/account/"
+              aria-label={account.user ? 'Your account' : 'Sign in'}
+              className={`ml-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${account.user ? 'text-ink-2 hover:bg-surface-2' : 'bg-night text-on-night hover:opacity-90'}`}
+            >
+              <UserRound className="h-4 w-4" />
+              <span className="hidden sm:inline">{account.user ? 'Account' : 'Sign in'}</span>
             </Link>
             <Link
               href="/settings/"
@@ -87,6 +97,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <Onboarding />
       {!immersive && <MerchBanner />}
       <OfflineAuto />
+      <GateSheet />
       <JoinReadingNow />
       <InstallSheet open={installOpen} onClose={() => setInstallOpen(false)} />
       <main className={`flex-1 ${immersive ? '' : 'pb-24 md:pb-10'}`}>{children}</main>

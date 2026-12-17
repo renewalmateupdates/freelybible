@@ -6,6 +6,7 @@ import { Check, Download, Upload } from 'lucide-react'
 import { translationsOf, visibleCollections } from '@/lib/library'
 import { isNativeApp } from '@/lib/install'
 import { libraryFiles, markOfflineSaved, saveFiles } from '@/lib/offline'
+import { requireAccount } from '@/lib/gate'
 import {
   clearAll,
   exportData,
@@ -36,6 +37,7 @@ export default function SettingsView() {
   const [installOpen, setInstallOpen] = useState(false)
 
   async function downloadOffline() {
+    if (!requireAccount('offline')) return
     const files = libraryFiles()
     setOffline({ done: 0, total: files.length })
     const failed = await saveFiles(files, (done, total) => setOffline({ done, total }))
@@ -162,7 +164,7 @@ export default function SettingsView() {
         </div>
       </Section>
 
-      <Section title="App and offline">
+      <Section title="App and offline" id="offline">
         {isNativeApp() ? (
           <p className="text-sm text-ink-2">Everything is already on your phone. The Sacred Shelves works without a connection.</p>
         ) : (

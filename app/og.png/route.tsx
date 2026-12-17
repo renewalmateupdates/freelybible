@@ -23,7 +23,7 @@ export function GET() {
           <div style={{ fontSize: 44, fontWeight: 700, color: '#85532a' }}>The Sacred Shelves</div>
         </div>
         <div style={{ fontSize: 84, fontWeight: 800, marginTop: 40, lineHeight: 1.05 }}>Every holy book, free.</div>
-        <div style={{ fontSize: 32, color: '#4a453e', marginTop: 24 }}>No ads, no account, no paywall. Reads offline.</div>
+        <div style={{ fontSize: 32, color: '#4a453e', marginTop: 24 }}>Free to read. No ads, no paywall.</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 40 }}>
           {BOOKS.map((b) => (
             <div key={b} style={{ fontSize: 24, padding: '8px 18px', borderRadius: 999, background: '#f2e6d8', color: '#85532a' }}>{b}</div>

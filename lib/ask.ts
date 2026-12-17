@@ -1,6 +1,7 @@
 'use client'
 
 import { accessToken } from './account'
+import { requireAccount } from './gate'
 import { PLUS } from './membership'
 
 // Calls to Shelby, the study companion (ask-server/api/ask.mjs). Signed-in members are
@@ -28,6 +29,7 @@ export class AskLimit extends Error {
 }
 
 export async function askShelby(body: { mode?: 'explain'; question?: string; verse?: string; passage: string; reference: string; book: string }): Promise<string> {
+  if (!requireAccount('ask')) throw new Error('Sign in with a free account to ask Shelby.')
   const token = await accessToken().catch(() => null)
   let res: Response
   try {

@@ -2,8 +2,11 @@
 
 import { useSyncExternalStore } from 'react'
 import { migrateKey } from './library'
+import { requireAccount } from './gate'
 
-// Everything a reader saves lives on their own device. No account needed.
+// Everything a reader saves lives on their own device, and with an account also in
+// reader_state. Adding a highlight, note, bookmark or plan needs a free account (lib/gate.ts);
+// removing one never does.
 // One JSON blob in localStorage; Settings > Back up exports it as a file.
 
 export type HighlightColor = 'yellow' | 'green' | 'blue' | 'pink' | 'purple'
@@ -177,6 +180,7 @@ export function setLastRead(c: string, book: number, chapter: number) {
 }
 
 export function setHighlight(keys: string[], color: HighlightColor | null) {
+  if (color && !requireAccount('highlight')) return
   set((s) => {
     const highlights = { ...s.highlights }
     for (const k of keys) {
@@ -189,6 +193,7 @@ export function setHighlight(keys: string[], color: HighlightColor | null) {
 
 /** Adds a word-level highlight, replacing any overlapping marks in the same translation. */
 export function addMark(key: string, mark: Mark) {
+  if (!requireAccount('highlight')) return
   set((s) => {
     const existing = (s.marks[key] ?? []).filter((m) => m.t !== mark.t || m.e <= mark.s || m.s >= mark.e)
     return { ...s, marks: { ...s.marks, [key]: [...existing, mark].sort((a, b) => a.s - b.s) } }
@@ -208,6 +213,7 @@ export function clearMarks(keys: string[], translation: string) {
 }
 
 export function setNote(key: string, text: string) {
+  if (text.trim() && !requireAccount('note')) return
   set((s) => {
     const notes = { ...s.notes }
     if (text.trim()) notes[key] = { text: text.trim(), updatedAt: Date.now() }
@@ -217,6 +223,7 @@ export function setNote(key: string, text: string) {
 }
 
 export function setBookmarks(keys: string[], on: boolean) {
+  if (on && !requireAccount('bookmark')) return
   set((s) => {
     const bookmarks = { ...s.bookmarks }
     for (const k of keys) {
@@ -228,6 +235,7 @@ export function setBookmarks(keys: string[], on: boolean) {
 }
 
 export function startPlan(id: string) {
+  if (!requireAccount('plan')) return
   set((s) => ({ ...s, plans: { ...s.plans, [id]: { startedAt: Date.now(), done: [] } } }))
 }
 
@@ -240,6 +248,7 @@ export function stopPlan(id: string) {
 }
 
 export function setPlanDay(id: string, day: number, done: boolean) {
+  if (done && !requireAccount('plan')) return
   set((s) => {
     const p = s.plans[id] ?? { startedAt: Date.now(), done: [] }
     const doneSet = new Set(p.done)

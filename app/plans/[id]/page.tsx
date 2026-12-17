@@ -13,7 +13,7 @@ type Params = { params: Promise<{ id: string }> }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const plan = planById((await params).id)
-  return plan ? { title: plan.name, description: `${plan.description} Free, no account needed.` } : {}
+  return plan ? { title: plan.name, description: `${plan.description} Free with a free account.` } : {}
 }
 
 export default async function PlanPage({ params }: Params) {

@@ -45,8 +45,8 @@ export default function AccountView() {
 
   return (
     <div className="mx-auto max-w-xl px-5 py-8">
-      <PageTitle eyebrow="Optional" title="Your account">
-        Reading is free and never needs an account. Sign in to keep your highlights, notes and plans on every device.
+      <PageTitle eyebrow="Free" title="Your account">
+        Reading is free for everyone. A free account unlocks highlights, notes, saved verses, reading plans, offline downloads and Ask Shelby, on every device.
       </PageTitle>
 
       {!a.ready && <p role="status" className="text-sm text-ink-3">Loading…</p>}

@@ -5,8 +5,9 @@ import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { getState, onSavedChange, replaceSaved } from './store'
 import { mergeSaved, pickSaved, sameSaved, type Saved } from './sync-merge'
 import { ACCOUNTS_ON, API_BASE } from './membership'
+import { setGateSignedIn } from './gate'
 
-// Optional accounts. Reading never needs one. Signed in, the reader's saved verses,
+// Accounts. Reading never needs one; studying and offline downloads do (lib/gate.ts). Signed in, the reader's saved verses,
 // notes, bookmarks and plans live in one row of `reader_state` (Supabase, row security:
 // each reader reads and writes only their own row) and follow them to every device.
 // Supabase loads only when someone opens the account page or was signed in before.
@@ -47,6 +48,7 @@ export function startAccount(force = false) {
 
 async function onUser(user: User | null) {
   if (user?.id === acct.user?.id && acct.ready) return
+  setGateSignedIn(Boolean(user))
   put({ user, ready: true, member: user ? acct.member : null })
   if (!user) { localStorage.removeItem(SIGNED_IN_HINT); stopSync(); return }
   localStorage.setItem(SIGNED_IN_HINT, '1')

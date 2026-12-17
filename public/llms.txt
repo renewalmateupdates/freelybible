@@ -1,6 +1,6 @@
 # The Sacred Shelves
 
-> A free library of sacred texts. No ads, no account, no paywall, readable offline.
+> A free library of sacred texts. Free to read with no ads and no paywall; a free account adds study tools and offline reading.
 
 The Sacred Shelves is a free web app for reading the world's sacred texts in one place. Every text is public domain. It costs almost nothing to run, so it is free; it will only ever charge for what costs money, at cost.
 
@@ -18,11 +18,11 @@ The Sacred Shelves is a free web app for reading the world's sacred texts in one
 
 ## Features
 
-- Offline reading once a text is opened
-- Highlights, notes and saved verses, kept on your own device
+- Offline downloads with a free account
+- Highlights, notes and saved verses with a free account, synced across devices
 - Reading plans and a verse feed
 - Search across texts
-- No account and no ads
+- Free to read with no account, and no ads
 
 ## Who makes it
 

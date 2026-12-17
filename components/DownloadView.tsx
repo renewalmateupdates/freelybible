@@ -6,6 +6,7 @@ import { PageTitle } from '@/components/ui'
 import { COLLECTIONS, translationById, type Collection } from '@/lib/library'
 import { getBook } from '@/lib/data'
 import { bookToText, fileHeader, fileName } from '@/lib/download-text'
+import { requireAccount } from '@/lib/gate'
 
 function save(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
@@ -23,6 +24,7 @@ export default function DownloadView() {
   const [error, setError] = useState('')
 
   async function whole(col: Collection, tid: string) {
+    if (!requireAccount('offline')) return
     const t = translationById(tid)
     setBusy(tid)
     setError('')
@@ -40,7 +42,7 @@ export default function DownloadView() {
   return (
     <div className="mx-auto max-w-2xl px-5 py-8">
       <PageTitle eyebrow="Free" title="Download the texts">
-        Every book on The Sacred Shelves is in the public domain. Download any translation as a plain text file, yours to keep.
+        Every book on The Sacred Shelves is in the public domain. With a free account, download any translation as a plain text file, yours to keep.
       </PageTitle>
       <div className="space-y-4">
         {COLLECTIONS.map((col) => (
