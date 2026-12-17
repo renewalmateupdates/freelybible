@@ -235,6 +235,10 @@ export default function SettingsView() {
           <Link href="/about/" className="font-medium text-accent underline">
             What is free and what costs money
           </Link>
+          {' · '}
+          <Link href="/privacy/" className="font-medium text-accent underline">
+            Privacy
+          </Link>
         </p>
         <button
           onClick={() => {
