@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { signInWithEmail, signInWithGoogle, startAccount, useAccount } from '@/lib/account'
+import { signInWithEmail, startAccount, useAccount } from '@/lib/account'
+import GoogleButton from '@/components/GoogleButton'
 import { ACCOUNTS_ON, PLUS } from '@/lib/membership'
 
 // The landing page's sign-in: the same email link and Google sign-in as /account/.
@@ -45,13 +46,7 @@ export default function SignInCard() {
         <p className="mt-5 rounded-2xl bg-accent-soft p-4 text-ink">Check {email} for a sign-in link. Open it on any device.</p>
       ) : (
         <div className="mt-5 grid min-w-0 gap-3 sm:max-w-md">
-          <button
-            onClick={() => run('google', signInWithGoogle)}
-            disabled={!!busy}
-            className="h-11 w-full rounded-full border border-line font-semibold hover:bg-surface-2 disabled:opacity-50"
-          >
-            Continue with Google
-          </button>
+          <GoogleButton onError={setErr} />
           <form
             className="flex flex-col gap-2 sm:flex-row"
             onSubmit={(e) => { e.preventDefault(); if (email.includes('@')) void run('email', async () => { await signInWithEmail(email.trim()); setSent(true) }) }}
