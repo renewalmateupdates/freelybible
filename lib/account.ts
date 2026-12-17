@@ -6,6 +6,7 @@ import { getState, onSavedChange, replaceSaved } from './store'
 import { mergeSaved, pickSaved, sameSaved, type Saved } from './sync-merge'
 import { ACCOUNTS_ON, API_BASE } from './membership'
 import { setGateSignedIn } from './gate'
+import { track } from './track'
 
 // Accounts. Reading never needs one; studying and offline downloads do (lib/gate.ts). Signed in, the reader's saved verses,
 // notes, bookmarks and plans live in one row of `reader_state` (Supabase, row security:
@@ -52,6 +53,12 @@ async function onUser(user: User | null) {
   put({ user, ready: true, member: user ? acct.member : null })
   if (!user) { localStorage.removeItem(SIGNED_IN_HINT); stopSync(); return }
   localStorage.setItem(SIGNED_IN_HINT, '1')
+  // A brand-new account: created in the last 15 minutes, recorded once per account.
+  const seenKey = `freely:v1:signup:${user.id}`
+  if (Date.now() - Date.parse(user.created_at) < 15 * 60_000 && !localStorage.getItem(seenKey)) {
+    localStorage.setItem(seenKey, '1')
+    track('signup_completed', { via: String(user.app_metadata?.provider ?? 'email') })
+  }
   await Promise.all([syncNow(), refreshMembership()])
   startSync()
 }
@@ -127,6 +134,7 @@ export async function refreshMembership() {
 }
 
 export async function openCheckout(plan: 'month' | 'year') {
+  track('plus_checkout', { plan })
   const d = await api('/api/membership', { method: 'POST', body: JSON.stringify({ action: 'checkout', plan, returnUrl: `${location.origin}/account/` }) })
   location.href = d.url
 }

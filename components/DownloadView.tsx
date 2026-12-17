@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/lib/track'
 import { useState } from 'react'
 import { Download } from 'lucide-react'
 import { PageTitle } from '@/components/ui'
@@ -32,6 +33,7 @@ export default function DownloadView() {
       let text = fileHeader(col, t, location.origin)
       for (let i = 0; i < col.books.length; i++) text += bookToText(col, col.books[i], await getBook(tid, i)) + '\n'
       save(fileName(col.name, t.short), text)
+      track('offline_downloaded', { what: col.id })
     } catch {
       setError('Could not load every book. Check your connection and try again.')
     } finally {

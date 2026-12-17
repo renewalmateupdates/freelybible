@@ -34,9 +34,9 @@ function Cover({ col, tradition }: { col: Collection; tradition: string }) {
       {/* the spine edge */}
       <span aria-hidden className="absolute inset-y-0 left-0 w-2 bg-black/30 shadow-[inset_-1px_0_0_rgba(255,255,255,0.12)]" />
       <span aria-hidden className="pointer-events-none absolute inset-2 left-4 rounded-sm border opacity-40" style={{ borderColor: s.band }} />
-      <span className="relative pl-2 text-[10px] font-semibold uppercase tracking-[0.16em] opacity-80 sm:text-[11px]">{tradition}</span>
-      <span className={`relative mt-auto pl-2 font-serif font-semibold leading-tight [overflow-wrap:anywhere] ${col.name.length > 9 && !col.name.includes(' ') ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'}`}>{col.name}</span>
-      <span className="relative mt-2 flex items-center gap-2 pl-2 text-[11px] opacity-80 sm:text-xs">
+      <span className="relative truncate pl-2 text-[10px] font-semibold uppercase tracking-[0.14em] opacity-80">{tradition}</span>
+      <span className={`relative mt-auto pl-2 font-serif font-semibold leading-tight ${col.name.length > 9 && !col.name.includes(' ') ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'}`}>{col.name}</span>
+      <span className="relative mt-2 flex items-center gap-2 whitespace-nowrap pl-2 text-[11px] opacity-80 sm:text-xs">
         <span className="h-px w-5" style={{ background: s.band }} />
         {books || 'Read'}
       </span>
@@ -62,7 +62,7 @@ export default function Bookshelf({ first = [] }: { first?: string[] }) {
 
   return (
     <div className="rounded-2xl bg-[#2a1d12] p-3 shadow-inner sm:p-5">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4">
         {unique.map(({ c, tradition }) => (
           <Cover key={c.id} col={c} tradition={tradition} />
         ))}

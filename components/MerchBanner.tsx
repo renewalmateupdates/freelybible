@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/lib/track'
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { MERCH_URL } from '@/lib/merch'
@@ -14,7 +15,7 @@ export default function MerchBanner() {
   return (
     <div className="border-b border-line bg-accent-soft">
       <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-2 text-sm">
-        <a href={MERCH_URL} target="_blank" rel="noopener" className="min-w-0 flex-1 text-ink-2 hover:text-ink">
+        <a href={MERCH_URL} target="_blank" rel="noopener" onClick={() => track('merch_clicked', { from: 'banner' })} className="min-w-0 flex-1 text-ink-2 hover:text-ink">
           <span className="font-semibold text-accent">New:</span> Sacred Shelves tees, hoodies, mugs and stickers.{' '}
           <span className="font-semibold underline">Shop the merch</span>
         </a>

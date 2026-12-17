@@ -6,9 +6,11 @@ import { useEffect, useState } from 'react'
 import { startAccount, useAccount } from '@/lib/account'
 import { BookOpen, Bookmark, CalendarCheck, Download, House, Search, Settings, Sparkles, UserRound } from 'lucide-react'
 import { useInstall } from '@/lib/install'
+import { trackVisit } from '@/lib/track'
 import Logo from './Logo'
 import InstallSheet from './InstallSheet'
 import OfflineAuto from './OfflineAuto'
+import SiteFooter from './SiteFooter'
 import Onboarding from './library/Onboarding'
 import { JoinReadingNow } from '@/lib/presence'
 import MerchBanner from './MerchBanner'
@@ -35,6 +37,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const account = useAccount()
   // Loads accounts only for someone who signed in before (or is coming back from a sign-in link).
   useEffect(() => startAccount(), [])
+  useEffect(() => trackVisit(), [])
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -100,7 +103,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <GateSheet />
       <JoinReadingNow />
       <InstallSheet open={installOpen} onClose={() => setInstallOpen(false)} />
-      <main className={`flex-1 ${immersive ? '' : 'pb-24 md:pb-10'}`}>{children}</main>
+      <main className={`flex-1 ${immersive ? '' : 'pb-10'}`}>{children}</main>
+      {!immersive && <SiteFooter />}
 
       <nav
         aria-label="Main"

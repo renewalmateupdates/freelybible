@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/lib/track'
 import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { Check, Download, Upload } from 'lucide-react'
@@ -41,7 +42,7 @@ export default function SettingsView() {
     const files = libraryFiles()
     setOffline({ done: 0, total: files.length })
     const failed = await saveFiles(files, (done, total) => setOffline({ done, total }))
-    if (!failed) markOfflineSaved()
+    if (!failed) { markOfflineSaved(); track('offline_downloaded', { what: 'library' }) }
     toast.show(failed ? `Saved, but ${failed} files failed. Try again on a better connection.` : 'Your library is saved for offline')
   }
 

@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const name = subtitle ? `${title}: ${subtitle}` : title
   return {
     title: name,
-    description: `Read ${name} free, with no ads or account. ${first.slice(0, 120)}`,
+    description: `Read ${name} free, with no ads. ${first.slice(0, 120)}`,
     alternates: { canonical: `/read/${r.c}/${r.slug}/${r.chapter}/` },
   }
 }
