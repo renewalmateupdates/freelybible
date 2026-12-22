@@ -1,7 +1,8 @@
 # What The Sacred Shelves costs to run, and how anything paid would be priced
 
-The Sacred Shelves' rule: **give away everything that costs nothing to run, and charge only for what
-costs money, at what it costs.** This file is the working math behind that rule. The
+The Sacred Shelves' rule: **every book, and everything that costs nothing to run, is free. One optional
+membership, Sacred Shelves Plus, pays for the AI study companion and the project's growth.** (Joshua, Dec 17,
+2026; it replaced "charge only at cost".) This file is the working math behind that rule. The
 short public version lives in `lib/costs.ts` and shows on `/about/#costs`; keep the two
 in step.
 
@@ -31,7 +32,7 @@ anyone, and put the source and date next to the number when you do.
 
 ## Things that would cost money, and the proposed price
 
-### Sync notes across devices (not built)
+### Sync notes across devices (live, free)
 - **What it needs:** a database for each reader's notes. A heavy user's notes are tens of kilobytes.
 - **Cost:** Supabase's free plan covers 50,000 monthly active users and 500 MB of data; Pro is $25/month (verify).
 - **Price:** free while it fits the free plan. If it ever outgrows it, split the server bill across the people who sync, about $1 a year each, and say so in the app.

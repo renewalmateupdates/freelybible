@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: p.title,
     description: p.description,
     alternates: { canonical: `/blog/${p.slug}/` },
-    openGraph: { type: 'article', title: p.title, description: p.description, publishedTime: p.date, url: `/blog/${p.slug}/` },
+    openGraph: { type: 'article', title: p.title, description: p.description, publishedTime: p.date, url: `/blog/${p.slug}/`, siteName: APP_NAME, images: [{ url: '/og.png', width: 1200, height: 630, alt: 'The Sacred Shelves: every holy book, free' }] },
   }
 }
 

@@ -22,7 +22,7 @@ export const POSTS: Post[] = [
       '## The books belong to everyone',
       'Every translation on the site is in the public domain. Nobody is owed a fee for them, and the files are small and served as static pages, so a visit costs almost nothing.',
       '## The rule we follow',
-      'Give away what costs nothing to run, and charge only for what costs money, at cost. Reading is free and always will be. There are no ads and nothing is sold about what you read.',
+      'Give away every book and everything that costs nothing to run. One optional membership pays for the part that costs money each time it is used, and keeps the project going. Reading is free and always will be. There are no ads and nothing is sold about what you read.',
       '## What the free account is for',
       'A free account turns on highlights, notes, saved verses, reading plans and offline downloads, and keeps them in step across your devices. It also lets you ask Shelby, the owl librarian, what a verse means: 5 answers a day free.',
       'Shelby runs on a paid AI service, so that is the one thing with a price. Sacred Shelves Plus ($4.99 a month or $39.99 a year) raises the limit to 60 answers a day.',

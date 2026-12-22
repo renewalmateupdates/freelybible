@@ -2,11 +2,11 @@
 
 **Holy books, free for everyone. Free because these books belong to everyone.** Free to read, no ads, no paywall; a free account unlocks study tools and offline downloads.
 
-The Sacred Shelves gives away everything that costs nothing to run, and only charges for something if
-it costs money, at what it costs. See [COSTS.md](COSTS.md).
+Every book, and everything that costs nothing to run, is free. One optional membership, Sacred Shelves
+Plus ($4.99 a month or $39.99 a year), pays for Ask Shelby, the AI study companion, and the project's
+growth. See [COSTS.md](COSTS.md).
 
-Live at https://freelybible.vercel.app until the domain is bought (sacredshelves.com is the plan; then set
-`NEXT_PUBLIC_SITE_URL`). Renamed from Freely Scripture on Dec 8, 2026; the repo name and the
+Live at https://sacredshelves.com since Dec 17, 2026 (the address is fixed in `lib/site.ts`). Renamed from Freely Scripture on Dec 8, 2026; the repo name and the
 storage keys (`freely:v1`, `freely-v1` cache, backup files) keep the old name on purpose, since
 renaming them would wipe what readers saved.
 
@@ -41,12 +41,15 @@ All public domain or free to use with credit; every source is listed in the app'
 - **Plans:** 33 plans, including the Bible in a year (canonical or historical order), topical
   7-day plans, the Quran in 30 days by juz', the Gita in 18 days and the Tao Te Ching in 81.
 - **Get the app:** installs to the home screen and saves your library for offline use.
-- **Private by design:** everything you save stays on your device; back up to a file.
+- **Accounts:** reading needs none. A free account turns on highlights, notes, plans and offline
+  downloads and syncs them; notes can also be backed up to a file.
+- **Ask Shelby:** 5 answers a day free with an account, 60 with Plus.
 
 ## Stack
 
 Next.js 16 static export, React 19, TypeScript, Tailwind CSS 4, Capacitor 8 for the iOS and
-Android apps. No backend yet. Fonts (Literata, Inter, Amiri) ship from npm, so they work offline.
+Android apps. Supabase holds accounts and synced notes. `ask-server/` is a separate Vercel project for
+Ask Shelby (Gemini) and membership (Stripe). Fonts (Literata, Inter, Amiri) ship from npm, so they work offline.
 
 ## Run it
 
@@ -54,7 +57,7 @@ Android apps. No backend yet. Fonts (Literata, Inter, Amiri) ship from npm, so t
 npm install
 npm run dev        # http://localhost:3000
 npm run build      # static site in out/
-npm test           # reference parser tests
+npm test           # script tests
 ```
 
 ## Data
@@ -73,8 +76,7 @@ open in the client reader (`/reader/?c=...`) to keep the site small.
 
 ## Ship it
 
-**Website:** Vercel builds `out/`. Set `NEXT_PUBLIC_SITE_URL` (a Config variable, no trailing
-slash) so the sitemap and share links use the real address.
+**Website:** Vercel builds `out/` from `main`. After page changes: `node scripts/indexnow-submit.mjs`.
 
 **Phone apps** (needs Android Studio or Xcode, or a CI build):
 
@@ -89,6 +91,6 @@ published, and nothing is published yet, so change it before the first store upl
 
 ## Next
 
-- Optional accounts (email + password, display name) with note sync: needs a Supabase project.
-- AI study buddy at $4.99/month with a fair-use cap: needs accounts, an AI key and Stripe.
-- Not decided: domain, owner (Gilgamesh Enterprise LLC or a nonprofit), code license.
+- A growth cofounder (Joshua is recruiting, Dec 2026).
+- The app store releases.
+- Not decided: whether it gets its own company, and the code license.
