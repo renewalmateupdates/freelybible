@@ -34,8 +34,8 @@ Setup, once:
 
 1. **Supabase:** create a free project for The Sacred Shelves (not SocialMate's). Run
    `supabase/reader_state.sql` in its SQL editor. Authentication > URL Configuration:
-   Site URL `https://freelybible.vercel.app`, and add `https://freelybible.vercel.app/account/`
-   (and the real domain later) to Redirect URLs. Google sign-in is optional
+   Site URL `https://sacredshelves.com`, and add `https://sacredshelves.com/account/` to
+   Redirect URLs. Google sign-in is optional
    (Authentication > Providers > Google).
 2. **The app's Vercel project (`freelybible`):** set `NEXT_PUBLIC_SUPABASE_URL` and
    `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Supabase > Project Settings > API). Redeploy.

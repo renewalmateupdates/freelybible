@@ -7,7 +7,7 @@ import { COLLECTIONS, TRANSLATIONS } from '@/lib/library'
 import { PageTitle } from '@/components/ui'
 
 export const metadata: Metadata = {
-  title: 'Why The Sacred Shelves is free',
+  title: 'About The Sacred Shelves: what is free and what costs money',
   description:
     'The Sacred Shelves is free because these books belong to everyone. Free to read with no ads and no paywall, and a free account for study tools. Here is exactly what costs money and how it is priced.',
 }
@@ -18,8 +18,8 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <PageTitle eyebrow="About" title="Free because these books belong to everyone">
-        The Sacred Shelves gives away everything that costs nothing to run, and only charges for something if it costs money, at
-        what it costs. No ads. Free to read. No selling your data.
+        Every book, and everything that costs nothing to run, is free. One optional membership, Sacred Shelves Plus, pays for the
+        AI study companion and keeps the project going. No ads. Free to read. No selling your data.
       </PageTitle>
 
       <section className="mt-8">
