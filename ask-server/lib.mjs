@@ -3,7 +3,15 @@
 // database, no accounts, no logs of what anyone asked.
 
 export const MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']
-export const PER_MODEL_MS = 10_000
+// How long a model has the question to itself. Then the next one is asked as well, and the
+// first answer wins. On Dec 25, 2026 the first two said nothing at all while the third
+// answered in three seconds, and asking one at a time made every question take over 20.
+export const ALONE_MS = 4_000
+export const ANSWER_BY_MS = 30_000
+// A model that failed or was overtaken is asked last for a while, on this server instance.
+const REST_MS = 3 * 60_000
+const restingUntil = new Map()
+export const forgetFailures = () => restingUntil.clear()
 export const MAX_QUESTION = 500
 export const MAX_PASSAGE = 8_000
 // Per device and per address, per server instance and day. The app keeps its own daily
@@ -74,35 +82,66 @@ export function buildPrompt({ mode, verse, question, passage, reference, book })
   return { system, user }
 }
 
-/** Asks each model in turn; returns { text, model } or throws. */
-export async function askGemini({ system, user }, key, fetchImpl = fetch) {
-  let last = 'No model answered.'
-  for (const model of MODELS) {
-    const ctrl = new AbortController()
-    const timer = setTimeout(() => ctrl.abort(), PER_MODEL_MS)
-    try {
-      const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents: [{ role: 'user', parts: [{ text: user }] }],
-          generationConfig: { maxOutputTokens: 600, temperature: 0.4 },
-        }),
-        signal: ctrl.signal,
-      })
-      if (!res.ok) { last = `${model} answered ${res.status}`; continue }
-      const data = await res.json()
-      const text = (data?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('').trim()
-      if (text) return { text, model }
-      last = `${model} gave no text`
-    } catch (e) {
-      last = `${model}: ${e?.name === 'AbortError' ? 'timed out' : e?.message}`
-    } finally {
-      clearTimeout(timer)
-    }
+/** Asks the models in order, the next one joining a silent one; returns { text, model } or throws. */
+export function askGemini({ system, user }, key, fetchImpl = fetch, { alone = ALONE_MS, by = ANSWER_BY_MS } = {}) {
+  const ask = async (model, signal) => {
+    const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: 'user', parts: [{ text: user }] }],
+        generationConfig: { maxOutputTokens: 600, temperature: 0.4 },
+      }),
+      signal,
+    })
+    if (!res.ok) throw new Error(`answered ${res.status}`)
+    const data = await res.json()
+    const text = (data?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('').trim()
+    if (!text) throw new Error('gave no text')
+    return text
   }
-  throw new Error(last)
+  const resting = (model) => (restingUntil.get(model) ?? 0) > Date.now()
+  const rest = (model) => restingUntil.set(model, Date.now() + REST_MS)
+  const order = [...MODELS.filter((m) => !resting(m)), ...MODELS.filter(resting)]
+
+  return new Promise((resolve, reject) => {
+    const asked = []
+    const running = new Map()
+    let last = 'timed out'
+    let over = false
+    let joining
+    const end = (settle, value) => {
+      over = true
+      clearTimeout(joining)
+      clearTimeout(limit)
+      for (const call of running.values()) call.abort()
+      settle(value)
+    }
+    const limit = setTimeout(() => { asked.forEach(rest); end(reject, new Error(`no answer in time (${last})`)) }, by)
+    const next = () => {
+      clearTimeout(joining)
+      const model = order[asked.length]
+      asked.push(model)
+      if (order[asked.length]) joining = setTimeout(next, alone)
+      const call = new AbortController()
+      running.set(model, call)
+      ask(model, call.signal).then((text) => {
+        if (over) return
+        asked.slice(0, asked.indexOf(model)).forEach(rest)
+        restingUntil.delete(model)
+        end(resolve, { text, model })
+      }, (e) => {
+        if (over) return
+        last = `${model} ${e?.message}`
+        running.delete(model)
+        rest(model)
+        if (order[asked.length]) next()
+        else if (!running.size) end(reject, new Error(last))
+      })
+    }
+    next()
+  })
 }
 
 /** A day's counter that forgets yesterday. In memory, so it is per server instance. */

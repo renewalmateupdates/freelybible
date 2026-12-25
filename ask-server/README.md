@@ -17,12 +17,14 @@ must never contain a key, so this is the only server The Sacred Shelves has.
 
 ## What it keeps
 
-Nothing. No database and no logs of questions. Limits: 10 questions a day per device and
-40 per address, counted in memory per server instance (the app counts too). Questions on
+Nothing. No database and no logs of questions. Limits: `FREE_DAILY` questions a day per device,
+`MEMBER_DAILY` for a member and 40 per address, counted in memory per server instance (the app
+counts too). Questions on
 a free-tier key may be used by Google to improve its models; the app says so.
 
-Models are tried in order (`MODELS` in `lib.mjs`), 10 seconds each, because Google
-retires and overloads models without warning. Update the list when one is retired.
+Models are asked in order (`MODELS` in `lib.mjs`), because Google retires and overloads models
+without warning. One that says nothing for 4 seconds is joined by the next, and the first answer
+wins. Update the list when one is retired.
 
 ## Accounts and Sacred Shelves Plus (added Dec 17, 2026)
 
