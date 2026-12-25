@@ -1,0 +1,53 @@
+name: Site check
+
+# Looks at sacredshelves.com every six hours, from outside, and fails when something is
+# wrong, so GitHub emails the owner. The pages moved to Cloudflare on Dec 25, 2026: a
+# month without a failure here is what says the old copy at Vercel can go.
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Look at it as a visitor does
+        shell: bash
+        run: |
+          site=sacredshelves.com bad=0
+          # Ask Shelby and membership. It becomes https://sacredshelves.com when they move too.
+          server=https://freelybible-ask-server.vercel.app
+          get() { curl -sSL -m 20 -A 'Mozilla/5.0 (site check)' "$@" 2>&1; }
+          # Three tries, so one lost packet isn't an alarm.
+          check() {
+            local what=$1; shift
+            for try in 1 2 3; do
+              if "$@"; then echo "ok   $what"; return; fi
+              sleep $((try * 5))
+            done
+            echo "::error::$what"; bad=1
+          }
+          has() { [[ $(get "$1") == *"$2"* ]]; }
+          cloudflare() { local h; h=$(get -I https://$site/ | tr 'A-Z' 'a-z'); [[ $h == *'server: cloudflare'* && $h != *x-vercel* ]]; }
+          secure() { [[ $(curl -s -m 20 -o /dev/null -w '%{redirect_url}' http://$site/) == https://$site/ ]]; }
+          www() { [[ $(curl -s -m 20 -o /dev/null -w '%{http_code} %{redirect_url}' https://www.$site/about/) == "301 https://$site/about/" ]]; }
+          parts() { [[ $(curl -s -m 20 -r 0-99 -o /dev/null -w '%{http_code} %{size_download}' https://$site/demo/sacred-shelves-demo.mp4) == '206 100' ]]; }
+          members() { [[ $(get -H "Origin: https://$site" $server/api/membership) == *'Sign in first'* ]]; }
+          certificate() { echo | openssl s_client -servername $site -connect $site:443 2> /dev/null | openssl x509 -noout -checkend 1209600 > /dev/null; }
+
+          check 'the home page opens' has https://$site/ 'Sacred Shelves'
+          check 'a chapter of the Bible opens' has https://$site/read/bible/john/3/ 'For God so loved the world'
+          check 'the Quran opens' has https://$site/read/quran/surah/1/ 'the Beneficent, the Merciful'
+          check 'its Arabic text is there' has https://$site/data/quran-ar/surah.json 'بِسْمِ'
+          check 'Cloudflare serves the pages' cloudflare
+          check 'http goes to https' secure
+          check 'www goes to the main address' www
+          check 'the demo video plays on an iPhone (it asks for parts)' parts
+          check 'the membership server answers' members
+          check 'the certificate has two weeks left' certificate
+          exit $bad
