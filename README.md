@@ -51,6 +51,25 @@ Next.js 16 static export, React 19, TypeScript, Tailwind CSS 4, Capacitor 8 for 
 Android apps. Supabase holds accounts and synced notes. `ask-server/` is a separate Vercel project for
 Ask Shelby (Gemini) and membership (Stripe). Fonts (Literata, Inter, Amiri) ship from npm, so they work offline.
 
+## Hosting
+
+Live on Vercel today, as two projects: the site, and `ask-server/`. Vercel builds `main` and branches
+named `preview/...`, nothing else.
+
+It is also ready for Cloudflare's free plan, as one Worker (`wrangler.jsonc`): pages and texts are plain
+files, and `cloudflare/worker.mjs` runs the four `ask-server/api` functions as they are. To move it:
+
+1. Cloudflare > Workers & Pages > Create application > GitHub > this repository. The Worker must be
+   named `sacredshelves`. Build command `npm run build`, deploy command `npx wrangler deploy`.
+2. Settings > Build > Build variables: `NEXT_PUBLIC_ASK_URL` = `https://sacredshelves.com/api/ask`, and the
+   same `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` the site has now.
+3. Settings > Variables and Secrets: `GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+   `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, all as secrets.
+4. Check it on its workers.dev address, then move the domain. The old projects stay as they are until then.
+
+Ask Shelby counts a day's questions in the memory of each server copy, on either host. Cloudflare runs
+more copies, so that count is looser there. The app's own count and Google's free limit still hold.
+
 ## Run it
 
 ```bash

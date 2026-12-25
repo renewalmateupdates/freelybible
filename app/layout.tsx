@@ -65,7 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeSync />
         <ServiceWorker />
         <AppShell>{children}</AppShell>
-        <Analytics />
+        {/* Vercel's visit counter only exists on Vercel. Cloudflare sets WORKERS_CI while it builds. */}
+        {process.env.WORKERS_CI !== '1' && <Analytics />}
       </body>
     </html>
   )
