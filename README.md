@@ -53,19 +53,24 @@ Ask Shelby (Gemini) and membership (Stripe). Fonts (Literata, Inter, Amiri) ship
 
 ## Hosting
 
-Live on Vercel today, as two projects: the site, and `ask-server/`. Vercel builds `main` and branches
-named `preview/...`, nothing else.
+**Cloudflare's free plan serves sacredshelves.com** (since Dec 25, 2026), as one Worker: `wrangler.jsonc`.
+Pages, texts and images are plain files, so asking for them is free and runs no code.
+`cloudflare/worker.mjs` runs only for `/api/*` (the four `ask-server/api` functions, as they are) and `/demo/*`
+(an iPhone asks for a video in parts, and Cloudflare's own file server can't do that).
 
-It is also ready for Cloudflare's free plan, as one Worker (`wrangler.jsonc`): pages and texts are plain
-files, and `cloudflare/worker.mjs` runs the four `ask-server/api` functions as they are. To move it:
+Vercel still has both of its projects. The site there is the way back: the domain's records still name Vercel,
+and the Worker's route answers before them, so taking the route away puts Vercel back at once.
 
-1. Cloudflare > Workers & Pages > Create application > GitHub > this repository. The Worker must be
-   named `sacredshelves`. Build command `npm run build`, deploy command `npx wrangler deploy`.
-2. Settings > Build > Build variables: `NEXT_PUBLIC_ASK_URL` = `https://sacredshelves.com/api/ask`, and the
-   same `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` the site has now.
-3. Settings > Variables and Secrets: `GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
-   `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, all as secrets.
-4. Check it on its workers.dev address, then move the domain. The old projects stay as they are until then.
+**Ask Shelby and membership still run on Vercel** (`ask-server/`), until their keys are at Cloudflare:
+
+1. Cloudflare > the Worker `sacredshelves` > Settings > Variables and Secrets: `GEMINI_API_KEY`, `SUPABASE_URL`,
+   `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, all as secrets.
+2. Build once more with `NEXT_PUBLIC_ASK_URL` = `https://sacredshelves.com/api/ask`, and put it up.
+
+To put a version up by hand: `npm run build` with `NEXT_PUBLIC_ASK_URL`, `NEXT_PUBLIC_SUPABASE_URL`,
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` set, then `npx wrangler deploy`.
+**A merge alone changes only Vercel's copy** until the Worker is connected to this repository
+(its Settings > Build, build command `npm run build`, deploy command `npx wrangler deploy`).
 
 Ask Shelby counts a day's questions in the memory of each server copy, on either host. Cloudflare runs
 more copies, so that count is looser there. The app's own count and Google's free limit still hold.
