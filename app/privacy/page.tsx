@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 }
 
 const CONTACT = 'socialmatehq@gmail.com'
-const UPDATED = 'December 17, 2026'
+const UPDATED = 'December 25, 2026'
 
 const SECTIONS: { title: string; body: React.ReactNode }[] = [
   {
@@ -26,7 +26,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: 'Page counts',
     body: (
       <>
-        We count anonymous page visits with Vercel Web Analytics, which uses no cookies and collects no personal data, so we know
+        We count anonymous page visits with Cloudflare Web Analytics, which uses no cookies and collects no personal data, so we know
         which pages people use.
       </>
     ),

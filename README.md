@@ -72,6 +72,10 @@ To put a version up by hand: `npm run build` with `NEXT_PUBLIC_ASK_URL`, `NEXT_P
 **A merge alone changes only Vercel's copy** until the Worker is connected to this repository
 (its Settings > Build, build command `npm run build`, deploy command `npx wrangler deploy`).
 
+Visits are counted by Cloudflare Web Analytics, which adds its own script to every page: Cloudflare > Observability >
+Analytics > Web analytics. `public/_redirects` saves a trip on chapter pages, and `scripts/name-segments.mjs` runs after
+every build, because a build on Windows misnames the files that make page changes fast.
+
 Ask Shelby counts a day's questions in the memory of each server copy, on either host. Cloudflare runs
 more copies, so that count is looser there. The app's own count and Google's free limit still hold.
 

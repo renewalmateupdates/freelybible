@@ -1,0 +1,7 @@
+# Cloudflare sends a name with a $ in it to the same name written %24, one extra trip each time.
+# These answer straight away. One line for every page with a changing part in its address.
+# No name may begin another (:c and :chapter): Cloudflare then reads neither.
+/blog/:p0/__next.blog.$d$slug.__PAGE__.txt /blog/:p0/__next.blog.%24d%24slug.__PAGE__.txt 200
+/plans/:p0/__next.plans.$d$id.__PAGE__.txt /plans/:p0/__next.plans.%24d%24id.__PAGE__.txt 200
+/read/:p0/__next.read.$d$c.__PAGE__.txt /read/:p0/__next.read.%24d%24c.__PAGE__.txt 200
+/read/:p0/:p1/:p2/__next.read.$d$c.$d$book.$d$chapter.__PAGE__.txt /read/:p0/:p1/:p2/__next.read.%24d%24c.%24d%24book.%24d%24chapter.__PAGE__.txt 200
