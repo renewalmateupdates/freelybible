@@ -7,3 +7,5 @@ next-env.d.ts
 .DS_Store
 android/app/build/
 ios/App/build/
+.wrangler/
+.dev.vars
