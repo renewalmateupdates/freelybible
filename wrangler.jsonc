@@ -5,11 +5,15 @@
   "main": "cloudflare/worker.mjs",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
+  // The domain keeps its records, which still name Vercel, and this route answers before them. Taking the route away
+  // puts Vercel back at once. www is sent to the bare address by a redirect rule at Cloudflare.
+  "routes": [{ "pattern": "sacredshelves.com/*", "zone_name": "sacredshelves.com" }],
+  "workers_dev": true,
   "assets": {
     "directory": "out",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/demo/*"]
   }
 }
